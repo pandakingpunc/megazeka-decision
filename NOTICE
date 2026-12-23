@@ -1,0 +1,30 @@
+Megazeka-Decision
+Copyright (c) 2026 Mustafa Karatüm
+
+Bu projenin kaynak kodu MIT lisansı altındadır (bkz. LICENSE).
+Eğitilen model ağırlıkları (LoRA/birleştirilmiş/GGUF) ve özgün Türkçe karar veri seti
+CC BY-NC-SA 4.0 lisansı altındadır.
+
+Üçüncü Taraf Atıflar ve Taban Lisanslar:
+----------------------------------------
+1. Taban Karar Modeli: Mapika/decider-2b (Apache License 2.0)
+   - Temel Dil Modeli: Qwen/Qwen3.5-2B-Base (Alibaba Cloud, Apache License 2.0)
+   - Çıkarım/Format Kütüphanesi: Mapika/decider (Apache License 2.0)
+   - https://huggingface.co/Mapika/decider-2b
+   - https://github.com/Mapika/decider
+
+2. Eğitimde Kullanılan Açık Karar Veri Seti: cisimcik/turkish-decisions-max-19k
+   - Üretilen belgeler, tüm sorular ve soft-label olasılık etiketleri: Apache License 2.0
+   - https://huggingface.co/datasets/cisimcik/turkish-decisions-max-19k
+   - Not: CC BY-SA 4.0 lisanslı `turkish-nlp-suite/ForumSohbetleri` alt kümesi (1.864 satır)
+     CC BY-NC-SA 4.0 uyumsuzluğu nedeniyle eğitimden ve veri paketinden tamamen çıkarılmıştır.
+   - Eğitimde kullanılan diğer gerçek metin kaynakları kendi lisanslarını korur:
+     * Ethosoft/Turkish-Recipe-Corpus (CC BY 4.0)
+     * nebius/SWE-agent-trajectories (CC BY 4.0)
+     * emreseyhan/Turkish-customer-service-conversations (CC BY 4.0)
+     * isakulaksiz/turkish-fake-news-detection (MIT)
+     * bigcode/commitpackft (MIT)
+     * YvanCarre/Loghub_dataset (MIT)
+     * PersonalAILab/AFM-WebAgent-SFT-Dataset (Apache 2.0)
+     * HuggingFaceFW/fineweb-2 & HuggingFaceFW/fineweb-edu (ODC-By 1.0, yalnızca eğitim karışımında atıfla;
+       CC BY-NC-SA 4.0 özgün veri paketinde yeniden dağıtılmaz)

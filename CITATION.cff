@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Bu yazılımı, modeli veya veri setini kullanırsanız lütfen aşağıdaki şekilde atıf yapın."
+title: "Megazeka-Decision: Türkçe Tek Geçişli Kalibre Karar Modelleri (Flash & Pro)"
+type: software
+authors:
+  - family-names: "Karatüm"
+    given-names: "Mustafa"
+    orcid: "https://orcid.org/0009-0006-7053-2872"
+license: MIT
+repository-code: "https://github.com/pandakingpunc/megazeka-decision"
+keywords:
+  - turkish
+  - decision-model
+  - system-one
+  - calibrated-probabilities
+  - qwen3.5
+  - megazeka
