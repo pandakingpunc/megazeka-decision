@@ -7,6 +7,7 @@ data/processed/
 runs/
 checkpoints/
 models/
+artifacts/
 *.safetensors
 *.gguf
 *.bin
