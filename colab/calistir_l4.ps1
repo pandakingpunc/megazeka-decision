@@ -35,7 +35,10 @@ param(
 
     [string]$SessionName = "megazeka-decision-flash",
 
-    [string]$BaseModel = "Mapika/decider-2b"
+    [string]$BaseModel = "Mapika/decider-2b",
+
+    [ValidateSet("L4", "A100", "G4", "H100", "T4")]
+    [string]$Gpu = "L4"
 )
 
 Set-StrictMode -Version Latest
@@ -126,7 +129,7 @@ foreach ($rf in $RequiredLocalFiles) {
 Write-Host "==========================================================" -ForegroundColor Green
 Write-Host " Megazeka-Decision Flash - Colab Pro L4 Orkestrasyonu" -ForegroundColor Green
 Write-Host "==========================================================" -ForegroundColor Green
-Write-Host "Oturum     : $SessionName"
+Write-Host "Oturum     : $SessionName | GPU: $Gpu"
 Write-Host "Taban Model: $BaseModel"
 Write-Host "TrainMix   : $TrainMix ($TrainFileName)"
 Write-Host "Epochs     : $Epochs | Rank: $Rank | Alpha: $LoraAlpha"
@@ -170,7 +173,7 @@ try {
     # 3. L4 GPU VM olusturma (try/finally ile her kosulda kapanma garantisi)
     $VmCreated = $false
     try {
-        Invoke-Checked -FilePath "colab" -Arguments @("new", "-s", $SessionName, "--gpu", "L4") -StepName "Colab L4 GPU oturumu baslatiliyor"
+        Invoke-Checked -FilePath "colab" -Arguments @("new", "-s", $SessionName, "--gpu", $Gpu) -StepName "Colab $Gpu GPU oturumu baslatiliyor"
         $VmCreated = $true
 
         # 4. Arsivi yukle
@@ -288,7 +291,32 @@ shutil.copy2(
 "@
         Invoke-ColabPython -Code $Stage3Py -StepName "Asama 3: Val sicaklik kalibrasyonu + test_in/kor/simetri olcum"
 
-        # 10. Asama 4 (Opsiyonel): GGUF donusturme ve parity kontrolu
+        # 10. Indirme icin lora_best klasorunu arsivle ve Asama 1-3 ciktilarini GGUF'tan ONCE yerele indir
+        $PackOutPy = @"
+import pathlib, tarfile
+lora_dir = pathlib.Path("$RemoteWork/outputs/flash_v1/lora_best")
+out_tar = pathlib.Path("$RemoteWork/outputs/flash_v1/lora_best.tar.gz")
+with tarfile.open(out_tar, "w:gz") as tf:
+    tf.add(lora_dir, arcname="lora_best")
+print(f"[pack] {out_tar} ({out_tar.stat().st_size / (1024*1024):.1f} MB)", flush=True)
+"@
+        Invoke-ColabPython -Code $PackOutPy -StepName "lora_best cikti arsivi hazirlaniyor"
+
+        New-Item -ItemType Directory -Path $LocalReportsDir -Force | Out-Null
+        New-Item -ItemType Directory -Path $LocalArtifactsDir -Force | Out-Null
+
+        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/reports/baz_decider2b.json", (Join-Path $LocalReportsDir "baz_decider2b.json")) -StepName "Indiriliyor: baz_decider2b.json"
+        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/reports/flash_v1.json", (Join-Path $LocalReportsDir "flash_v1.json")) -StepName "Indiriliyor: flash_v1.json"
+        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/outputs/flash_v1/train_history.json", (Join-Path $LocalArtifactsDir "train_history.json")) -StepName "Indiriliyor: train_history.json"
+        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/outputs/flash_v1/decider_config.json", (Join-Path $LocalArtifactsDir "decider_config.json")) -StepName "Indiriliyor: decider_config.json"
+
+        $LocalLoraTar = Join-Path $LocalArtifactsDir "lora_best.tar.gz"
+        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/outputs/flash_v1/lora_best.tar.gz", $LocalLoraTar) -StepName "Indiriliyor: lora_best.tar.gz"
+        if (Get-Command tar -ErrorAction SilentlyContinue) {
+            Invoke-Checked -FilePath "tar" -Arguments @("-xzf", $LocalLoraTar, "-C", $LocalArtifactsDir) -StepName "lora_best yerele aciliyor"
+        }
+
+        # 11. Asama 4 (Opsiyonel): GGUF donusturme ve parity kontrolu
         if ($ExportGGUF) {
             $Stage4Py = @"
 import subprocess, sys
@@ -305,35 +333,7 @@ print("[asama 4]", " ".join(cmd), flush=True)
 subprocess.run(cmd, check=True)
 "@
             Invoke-ColabPython -Code $Stage4Py -StepName "Asama 4: GGUF (F16/Q8_0/Q4_K_M) donusturme ve parity kontrolu"
-        }
 
-        # 11. Indirme icin lora_best klasorunu arsivle
-        $PackOutPy = @"
-import pathlib, tarfile
-lora_dir = pathlib.Path("$RemoteWork/outputs/flash_v1/lora_best")
-out_tar = pathlib.Path("$RemoteWork/outputs/flash_v1/lora_best.tar.gz")
-with tarfile.open(out_tar, "w:gz") as tf:
-    tf.add(lora_dir, arcname="lora_best")
-print(f"[pack] {out_tar} ({out_tar.stat().st_size / (1024*1024):.1f} MB)", flush=True)
-"@
-        Invoke-ColabPython -Code $PackOutPy -StepName "lora_best cikti arsivi hazirlaniyor"
-
-        # 12. Ciktilari yerele indir
-        New-Item -ItemType Directory -Path $LocalReportsDir -Force | Out-Null
-        New-Item -ItemType Directory -Path $LocalArtifactsDir -Force | Out-Null
-
-        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/reports/baz_decider2b.json", (Join-Path $LocalReportsDir "baz_decider2b.json")) -StepName "Indiriliyor: baz_decider2b.json"
-        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/reports/flash_v1.json", (Join-Path $LocalReportsDir "flash_v1.json")) -StepName "Indiriliyor: flash_v1.json"
-        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/outputs/flash_v1/train_history.json", (Join-Path $LocalArtifactsDir "train_history.json")) -StepName "Indiriliyor: train_history.json"
-        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/outputs/flash_v1/decider_config.json", (Join-Path $LocalArtifactsDir "decider_config.json")) -StepName "Indiriliyor: decider_config.json"
-
-        $LocalLoraTar = Join-Path $LocalArtifactsDir "lora_best.tar.gz"
-        Invoke-Checked -FilePath "colab" -Arguments @("download", "-s", $SessionName, "$RemoteWork/outputs/flash_v1/lora_best.tar.gz", $LocalLoraTar) -StepName "Indiriliyor: lora_best.tar.gz"
-        if (Get-Command tar -ErrorAction SilentlyContinue) {
-            Invoke-Checked -FilePath "tar" -Arguments @("-xzf", $LocalLoraTar, "-C", $LocalArtifactsDir) -StepName "lora_best yerele aciliyor"
-        }
-
-        if ($ExportGGUF) {
             New-Item -ItemType Directory -Path $LocalGgufDir -Force | Out-Null
             foreach ($gname in @(
                 "parity_report.json",
