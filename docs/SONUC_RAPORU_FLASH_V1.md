@@ -74,9 +74,17 @@ Tüm ölçümler tek tek (`score_mode="isolated"`) yapılmıştır.
   - `reports/baz_decider2b.json`, `reports/flash_v1.json`
   - `artifacts/flash_v1/lora_best/` (`adapter_model.safetensors` 96,8 MB + `adapter_config.json` + tokenizer dosyaları)
   - `artifacts/flash_v1/decider_config.json`, `train_history.json`, `parity_report.json`, `DONE.json`
-- **Google Drive (`G:\Drive'ım\megazeka-decision-flash\outputs\`):**
-  - `gguf/megazeka-decision-flash-v1-F16.gguf` (**3,78 GB**, 3.775.706.784 bayt)
-  - `gguf/megazeka-decision-flash-v1-Q8_0.gguf` (**2,01 GB**, 2.012.015.584 bayt)
-  - `gguf/megazeka-decision-flash-v1-Q4_K_M.gguf` (**1,29 GB**, 1.285.213.152 bayt)
-  - `gguf/decider_config.json` ve `gguf/parity_report.json`
-- **GGUF Parity Notu:** Colab ortamında `llama-cpp-python` / `decider-ai` kurulu olmadığı için otomatik 5 soruluk canlı GGUF-vs-PyTorch parity kontrolü atlandı (`status: "skipped_missing_runtime"`). Hugging Face yayını öncesinde yerelde `llama-cpp-python` veya `llama-cli` ile GGUF duman/parity testi doğrulanmalıdır.
+- **Google Drive & Hugging Face GGUF (`pandakingpunc/megazeka-decision-flash-GGUF`):**
+  - `megazeka-decision-flash-v1-F16.gguf` (**3,78 GB**, 3.775.706.784 bayt, SHA-256 `6500c16502e3c652532b5510aaec91517611d7bcf5788974a2200f10f4632b30`)
+  - `megazeka-decision-flash-v1-Q8_0.gguf` (**2,01 GB**, 2.012.015.584 bayt, SHA-256 `76901c74deb660216dbab3d2c7d36d63da8daf758d239b089dcea3491a1a024d`)
+  - `megazeka-decision-flash-v1-Q4_K_M.gguf` (**1,29 GB**, 1.285.213.152 bayt, SHA-256 `73bc1b100427143370aae8444c82030cb266a207ab7df1a7abde2dd36c3ea981`)
+  - `decider_config.json` ve `gguf_verify.json`
+- **Canlı Yerel GGUF Doğrulaması (`reports/gguf_verify.json`, 2026-12-25):**
+  Colab'da `llama-cpp-python` kurulu olmadığı için atlanan GGUF parity kontrolü, yayın öncesi yerelde **NVIDIA RTX 4060 (8 GB, CUDA 12.4)** + `llama-server` (`scripts/dogrula_gguf.py`) üzerinde `kor_test` (100) + `simetri_test` (36) tamamında ham (`T=1,0`, `score_mode="isolated"`) olarak doğrulandı:
+
+| Format | `kor_test` Acc | `kor` Soft NLL | `kor` Brier | `kor` ECE | `simetri_test` Acc | `sym_choice_match` | `sym_max_l1` | 136 Soru Süre |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| PyTorch `bf16` *(referans)* | %86,00 | 0,4688 | 0,1464 | 0,0483 | %91,67 | %97,22 (35/36) | 0,2512 | — |
+| **`F16` GGUF** | **%87,00** | **0,4712** | **0,1479** | **0,0508** | **%91,67** | **%97,22 (35/36)** | 0,2721 | 16,28 sn |
+| **`Q8_0` GGUF** | **%87,00** | 0,4740 | 0,1504 | 0,0601 | **%91,67** | **%97,22 (35/36)** | **0,2526** | 13,20 sn |
+| **`Q4_K_M` GGUF** | **%85,00** | 0,4849 | 0,1550 | 0,0716 | **%91,67** | %94,44 (34/36) | 0,3891 | **11,63 sn** |

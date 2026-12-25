@@ -339,3 +339,25 @@ def test_soft_decision_loss_nan_safe_and_prefers_aligned_logits() -> None:
     assert aligned.grad is not None
     assert torch.isfinite(aligned.grad[:, :2]).all()
     assert torch.isfinite(aligned.grad[1, :4]).all()
+
+
+def test_karar_load_config_prefers_lora_over_base(tmp_path: Path) -> None:
+    from src.megazeka_decision.karar import load_config
+
+    base_dir = tmp_path / "base"
+    lora_dir = tmp_path / "lora"
+    base_dir.mkdir()
+    lora_dir.mkdir()
+    (base_dir / "decider_config.json").write_text(json.dumps({"temperature": 2.0}), encoding="utf-8")
+    (lora_dir / "decider_config.json").write_text(
+        json.dumps({"temperature": 1.2, "temperature_by_type": {"choice": 1.25}}),
+        encoding="utf-8",
+    )
+
+    cfg = load_config(base_dir, lora_path=lora_dir)
+    assert math.isclose(cfg["temperature"], 1.2)
+    assert math.isclose(cfg["temperature_by_type"]["choice"], 1.25)
+
+    fallback = load_config(tmp_path / "missing")
+    assert math.isclose(fallback["temperature"], 1.0)
+    assert fallback["isolated_levels"] is True

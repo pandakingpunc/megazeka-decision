@@ -2,8 +2,11 @@
 
 **Megazeka-Decision**, metin üretmek yerine tek bir ileri geçişte (*single forward pass*) bir **durum/bağlam** (`state`) ile **tipli soruları** (`choice`, `noul` evet/hayır, `score` sıralı puanlama) okuyup her seçenek için **kalibre edilmiş olasılık dağılımı** döndüren Türkçe karar modelleri ailesidir.
 
-## Aile Planı
-- **Megazeka-Decision Flash v1** *(eğitildi ve değerlendirildi — 2026-12-24)*:
+## Aile Planı ve Yayın Bağlantıları
+- **Megazeka-Decision Flash v1** *(yayında — 2026-12-25)*:
+  - **Hugging Face LoRA (`CC BY-NC-SA 4.0`):** [`pandakingpunc/megazeka-decision-flash`](https://huggingface.co/pandakingpunc/megazeka-decision-flash)
+  - **Hugging Face GGUF (`F16` / `Q8_0` / `Q4_K_M`, `CC BY-NC-SA 4.0`):** [`pandakingpunc/megazeka-decision-flash-GGUF`](https://huggingface.co/pandakingpunc/megazeka-decision-flash-GGUF)
+  - **Hugging Face Özgün Veri & Kör Test (`CC BY-NC-SA 4.0`):** [`pandakingpunc/megazeka-decision-tr`](https://huggingface.co/datasets/pandakingpunc/megazeka-decision-tr)
   - **Taban model:** [`Mapika/decider-2b`](https://huggingface.co/Mapika/decider-2b) (`Qwen/Qwen3.5-2B-Base`, 1,88B, Apache 2.0, saf `Qwen3_5ForCausalLM` ağırlığı, GGUF uyumlu).
   - **Eğitim:** Colab Pro L4 (`bf16`, `fla-core==0.6.2` Triton hızlandırmalı, ~2 saat 46 dk), PEFT LoRA (`r=32`, `alpha=64`, %1,27 eğitilebilir parametre), Soft Cross-Entropy + Brier kalibrasyon kaybı, her epoch taze seçenek permütasyonu, yalnız `val` üzerinde tür bazlı sıcaklık kalibrasyonu (`choice=1.2586`, `noul=1.1427`, `score=1.0926`), `F16` (3,78 GB) / `Q8_0` (2,01 GB) / `Q4_K_M` (1,29 GB) GGUF ihracı.
   - **Sonuç özeti (Ham `T=1,0` / Kalibreli — ayrıntılar: [`docs/SONUC_RAPORU_FLASH_V1.md`](docs/SONUC_RAPORU_FLASH_V1.md)):**
@@ -11,6 +14,7 @@
     - `val` (1.371 soru): Doğruluk **%76,37 → %84,25 (+7,88 puan)** · ECE `0,1234 → 0,0330`
     - `kor_test` (100 sıfır-sızıntı özgün Türkçe soru): Doğruluk **%82,00 → %86,00 (+4,00 puan)** (`noul` **%83,72 → %93,02**, `grammar` **0/4 → 3/4**) · Soft NLL `0,7814 → 0,4688` · Brier `0,2350 → 0,1464` · ECE `0,0816 → 0,0483`
     - `simetri_test` (36 ters şık): Doğruluk **%88,89 → %91,67** · Seçim tutarlılığı **%94,44 → %97,22 (35/36)** · En kötü L1 sapması `1,4671 → 0,2512` (`0,2037` cal)
+    - **Yerel GGUF canlı doğrulaması (`reports/gguf_verify.json`, RTX 4060 CUDA, 136 soru):** `F16` ve `Q8_0` `kor_test` **%87,00** / `simetri` **%91,67** / simetri tutarlılığı **%97,22 (35/36)**; `Q4_K_M` (1,29 GB) `kor_test` **%85,00** / `simetri` **%91,67** (**11,63 sn**).
 - **Megazeka-Decision Pro** *(sonraki aşama)*: Daha büyük Apache 2.0 karar tabanı (`4B–12B+`) ile yüksek doğruluklu Türkçe karar modeli.
 
 ## Veri ve Lisans Denetimi Özeti
@@ -38,10 +42,10 @@ uv run --with pytest python -m pytest -v
 ```
 
 ## Proje Düzeni
-- `scripts/`: Veri hazırlama (`hazirla_veri.py`), özgün/kör test üreteci (`ozgun_ve_kor_uret.py`), veri kalite ve sızıntı denetimi (`denetle_veri.py`)
+- `scripts/`: Veri hazırlama (`hazirla_veri.py`), özgün/kör test üreteci (`ozgun_ve_kor_uret.py`), veri kalite ve sızıntı denetimi (`denetle_veri.py`), yerel `llama-server` canlı GGUF doğrulaması (`dogrula_gguf.py`)
 - `training/`: `Mapika/decider-2b` uyumlu paketleme ve soft-label kayıp (`format_decider.py`), L4 `bf16` LoRA eğitimi (`egit_flash.py`), kalibrasyon + simetri ölçümü (`degerlendir.py`), GGUF dönüştürme ve parity kontrolü (`export_gguf.py`)
 - `colab/`: `google-colab-cli` uçtan uca L4 orkestrasyonu (`calistir_l4.ps1`), tarayıcı yedek defteri (`notebook_olustur.py`, `megazeka_decision_flash_l4.ipynb`) ve Triton hızlandırmalı Aşama 2–4 koşu betiği (`hizli_asama234.py`)
-- `reports/`: Taban (`baz_decider2b.json`) ve Flash v1 (`flash_v1.json`) ham + kalibreli ölçüm raporları
+- `reports/`: Taban (`baz_decider2b.json`), Flash v1 (`flash_v1.json`) ve yerel RTX 4060 GGUF canlı doğrulama (`gguf_verify.json`) raporları
 - `src/megazeka_decision/`: Yerel PyTorch çıkarım ve CLI aracı (`karar.py`)
 - `eval/`: 100 soruluk kör Türkçe test (`kor_test.jsonl`) ve 36 soruluk simetri testi (`simetri_test.jsonl`)
 - `data/ozgun/`: 153 özgün Türkçe karar eğitim örneği (`ozgun_train.jsonl`)

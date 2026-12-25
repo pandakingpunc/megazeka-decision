@@ -8,6 +8,7 @@ runs/
 checkpoints/
 models/
 artifacts/
+release_cards/
 *.safetensors
 *.gguf
 *.bin

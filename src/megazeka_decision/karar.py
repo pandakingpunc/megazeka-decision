@@ -18,28 +18,49 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 
-def load_config(model_dir: str | Path) -> dict[str, Any]:
-    p = Path(model_dir) / "decider_config.json"
-    if p.exists():
-        return json.loads(p.read_text(encoding="utf-8"))
+def load_config(model_path: str | Path, lora_path: str | Path | None = None) -> dict[str, Any]:
+    """Önce lora_path, sonra model_path içinden (yerel klasör veya HF Hub) decider_config.json yükler."""
+    for candidate in (lora_path, model_path):
+        if not candidate:
+            continue
+        p = Path(candidate) / "decider_config.json"
+        if p.exists():
+            return json.loads(p.read_text(encoding="utf-8"))
+        if not Path(candidate).exists() and "/" in str(candidate):
+            try:
+                from huggingface_hub import hf_hub_download
+                downloaded = hf_hub_download(repo_id=str(candidate), filename="decider_config.json")
+                return json.loads(Path(downloaded).read_text(encoding="utf-8"))
+            except Exception:
+                pass
     return {"temperature": 1.0, "temperature_by_type": {"choice": 1.0, "noul": 1.0, "score": 1.0}, "isolated_levels": True}
 
 
 class MegazekaKarar:
     """`Mapika/decider-2b` ve Megazeka-Decision Flash ağırlıkları için yalın PyTorch çıkarım sarmalayıcısı."""
 
-    def __init__(self, model_path: str, lora_path: str | None = None, device: str | None = None) -> None:
+    def __init__(
+        self,
+        model_path: str,
+        lora_path: str | None = None,
+        device: str | None = None,
+        temp_mode: str = "raw",
+    ) -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         from training.format_decider import letter_ids
+
+        if temp_mode not in ("raw", "by_type", "global"):
+            raise ValueError(f"Desteklenmeyen temp_mode: {temp_mode} (raw | by_type | global)")
 
         if hasattr(torch.backends.cuda, "enable_cudnn_sdp"):
             torch.backends.cuda.enable_cudnn_sdp(False)
 
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.dtype = torch.bfloat16 if self.device.startswith("cuda") else torch.float32
-        self.cfg = load_config(model_path)
-        self.tok = AutoTokenizer.from_pretrained(model_path)
+        self.temp_mode = temp_mode
+        self.cfg = load_config(model_path, lora_path=lora_path)
+        self.tok = AutoTokenizer.from_pretrained(lora_path or model_path)
         lm = AutoModelForCausalLM.from_pretrained(model_path, dtype=self.dtype)
         if lora_path:
             from peft import PeftModel
@@ -48,6 +69,10 @@ class MegazekaKarar:
         self.letters = torch.tensor(letter_ids(self.tok), device=self.device)
 
     def _temp_for(self, qtype: str) -> float:
+        if self.temp_mode == "raw":
+            return 1.0
+        if self.temp_mode == "global":
+            return float(self.cfg.get("temperature", 1.0))
         by_type = self.cfg.get("temperature_by_type") or {}
         if qtype in by_type:
             return float(by_type[qtype])
@@ -107,10 +132,17 @@ class MegazekaKarar:
         sbatch = torch.zeros_like(slots)
 
         with torch.no_grad():
-            h = self.lm.model(input_ids=input_ids, attention_mask=attn).last_hidden_state
-            hs = h[sbatch, slots]
-            W = self.lm.lm_head.weight[self.letters]
-            logits = F.linear(hs, W).float()
+            base_lm = self.lm.get_base_model() if hasattr(self.lm, "get_base_model") else self.lm
+            backbone = getattr(base_lm, "model", None)
+            lm_head = getattr(base_lm, "lm_head", None)
+            if backbone is not None and lm_head is not None:
+                h = backbone(input_ids=input_ids, attention_mask=attn).last_hidden_state
+                hs = h[sbatch, slots]
+                W = lm_head.weight[self.letters]
+                logits = F.linear(hs, W).float()
+            else:
+                out_logits = self.lm(input_ids=input_ids, attention_mask=attn).logits
+                logits = out_logits[sbatch, slots][:, self.letters].float()
 
         answers: dict[str, Any] = {}
         for qid, kind, start, count, names in plan:
@@ -154,12 +186,13 @@ class MegazekaKarar:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Megazeka-Decision yerel karar CLI")
     ap.add_argument("--model", required=True, help="Model klasörü veya HF repo ID (ör. Mapika/decider-2b)")
-    ap.add_argument("--lora", default=None, help="Opsiyonel LoRA adaptör yolu")
+    ap.add_argument("--lora", default=None, help="Opsiyonel LoRA adaptör yolu veya HF repo ID (ör. pandakingpunc/megazeka-decision-flash)")
+    ap.add_argument("--temp-mode", default="raw", choices=["raw", "by_type", "global"], help="Sıcaklık modu: raw (T=1.0, keskin ECE) | by_type | global")
     ap.add_argument("--state", required=True, help="Karar verilecek metin veya JSON")
     ap.add_argument("--questions-json", required=True, help="System One questions JSON dizesi")
     args = ap.parse_args()
 
-    runner = MegazekaKarar(args.model, lora_path=args.lora)
+    runner = MegazekaKarar(args.model, lora_path=args.lora, temp_mode=args.temp_mode)
     questions = json.loads(args.questions_json)
     out = runner.decide(args.state, questions)
     print(json.dumps(out, ensure_ascii=False, indent=2))

@@ -1,0 +1,347 @@
+{
+  "server": "C:\\ai\\inkling\\llama\\llama-server.exe",
+  "pytorch_bf16_raw_reference": {
+    "kor_overall": {
+      "count": 100,
+      "accuracy": 0.86,
+      "soft_nll": 0.468837,
+      "hard_nll": 0.382302,
+      "brier": 0.146362,
+      "ece": 0.048259,
+      "tvd": 0.162131
+    },
+    "simetri_overall": {
+      "count": 36,
+      "accuracy": 0.916667,
+      "soft_nll": 0.388898,
+      "hard_nll": 0.283655,
+      "brier": 0.113131,
+      "ece": 0.13563,
+      "tvd": 0.138295
+    },
+    "symmetry": {
+      "matched_pairs": 36,
+      "unmatched_count": 0,
+      "symmetry_choice_match": 0.972222,
+      "symmetry_mean_l1": 0.061614,
+      "symmetry_max_l1": 0.2512
+    }
+  },
+  "quants": {
+    "Q4_K_M": {
+      "file": "megazeka-decision-flash-v1-Q4_K_M.gguf",
+      "size_bytes": 1285213152,
+      "load_sec": 1.76,
+      "eval_sec": 11.63,
+      "kor_test": {
+        "overall": {
+          "count": 100,
+          "accuracy": 0.85,
+          "soft_nll": 0.48487,
+          "hard_nll": 0.397251,
+          "brier": 0.154991,
+          "ece": 0.0716,
+          "tvd": 0.165224
+        },
+        "by_type": {
+          "choice": {
+            "count": 36,
+            "accuracy": 0.861111,
+            "soft_nll": 0.480709,
+            "hard_nll": 0.378221,
+            "brier": 0.161386,
+            "ece": 0.100852,
+            "tvd": 0.163165
+          },
+          "noul": {
+            "count": 43,
+            "accuracy": 0.930233,
+            "soft_nll": 0.233937,
+            "hard_nll": 0.165102,
+            "brier": 0.090253,
+            "ece": 0.089387,
+            "tvd": 0.070333
+          },
+          "score": {
+            "count": 21,
+            "accuracy": 0.666667,
+            "soft_nll": 1.00582,
+            "hard_nll": 0.905228,
+            "brier": 0.276585,
+            "ece": 0.202714,
+            "tvd": 0.363052
+          }
+        }
+      },
+      "simetri_test": {
+        "overall": {
+          "count": 36,
+          "accuracy": 0.916667,
+          "soft_nll": 0.422506,
+          "hard_nll": 0.319561,
+          "brier": 0.133302,
+          "ece": 0.137185,
+          "tvd": 0.154246
+        },
+        "by_type": {
+          "choice": {
+            "count": 36,
+            "accuracy": 0.916667,
+            "soft_nll": 0.422506,
+            "hard_nll": 0.319561,
+            "brier": 0.133302,
+            "ece": 0.137185,
+            "tvd": 0.154246
+          }
+        }
+      },
+      "symmetry": {
+        "matched_pairs": 36,
+        "symmetry_choice_match": 0.944444,
+        "symmetry_mean_l1": 0.077502,
+        "symmetry_max_l1": 0.3891
+      },
+      "sample_probs": {
+        "kor_destek_01": [
+          0.0106,
+          0.0121,
+          0.014,
+          0.9633
+        ],
+        "kor_destek_02": [
+          0.9578,
+          0.0422
+        ],
+        "kor_destek_03": [
+          0.8859,
+          0.0453,
+          0.0489,
+          0.0199
+        ],
+        "kor_destek_04": [
+          0.0911,
+          0.2867,
+          0.4721,
+          0.1501
+        ],
+        "kor_destek_05": [
+          0.0361,
+          0.937,
+          0.0147,
+          0.0123
+        ]
+      },
+      "sha256": "73bc1b100427143370aae8444c82030cb266a207ab7df1a7abde2dd36c3ea981"
+    },
+    "Q8_0": {
+      "file": "megazeka-decision-flash-v1-Q8_0.gguf",
+      "size_bytes": 2012015584,
+      "load_sec": 2.71,
+      "eval_sec": 13.2,
+      "kor_test": {
+        "overall": {
+          "count": 100,
+          "accuracy": 0.87,
+          "soft_nll": 0.47397,
+          "hard_nll": 0.387663,
+          "brier": 0.150384,
+          "ece": 0.060079,
+          "tvd": 0.163259
+        },
+        "by_type": {
+          "choice": {
+            "count": 36,
+            "accuracy": 0.888889,
+            "soft_nll": 0.435353,
+            "hard_nll": 0.330838,
+            "brier": 0.13847,
+            "ece": 0.068557,
+            "tvd": 0.148452
+          },
+          "noul": {
+            "count": 43,
+            "accuracy": 0.930233,
+            "soft_nll": 0.242822,
+            "hard_nll": 0.175604,
+            "brier": 0.094219,
+            "ece": 0.045063,
+            "tvd": 0.074297
+          },
+          "score": {
+            "count": 21,
+            "accuracy": 0.714286,
+            "soft_nll": 1.013473,
+            "hard_nll": 0.919292,
+            "brier": 0.28581,
+            "ece": 0.171206,
+            "tvd": 0.370802
+          }
+        }
+      },
+      "simetri_test": {
+        "overall": {
+          "count": 36,
+          "accuracy": 0.916667,
+          "soft_nll": 0.395783,
+          "hard_nll": 0.290947,
+          "brier": 0.118138,
+          "ece": 0.126195,
+          "tvd": 0.140541
+        },
+        "by_type": {
+          "choice": {
+            "count": 36,
+            "accuracy": 0.916667,
+            "soft_nll": 0.395783,
+            "hard_nll": 0.290947,
+            "brier": 0.118138,
+            "ece": 0.126195,
+            "tvd": 0.140541
+          }
+        }
+      },
+      "symmetry": {
+        "matched_pairs": 36,
+        "symmetry_choice_match": 0.972222,
+        "symmetry_mean_l1": 0.062378,
+        "symmetry_max_l1": 0.25258
+      },
+      "sample_probs": {
+        "kor_destek_01": [
+          0.0092,
+          0.0133,
+          0.0146,
+          0.9629
+        ],
+        "kor_destek_02": [
+          0.9559,
+          0.0441
+        ],
+        "kor_destek_03": [
+          0.8991,
+          0.0347,
+          0.0466,
+          0.0196
+        ],
+        "kor_destek_04": [
+          0.0702,
+          0.2299,
+          0.5473,
+          0.1526
+        ],
+        "kor_destek_05": [
+          0.0411,
+          0.9287,
+          0.0166,
+          0.0136
+        ]
+      },
+      "sha256": "76901c74deb660216dbab3d2c7d36d63da8daf758d239b089dcea3491a1a024d"
+    },
+    "F16": {
+      "file": "megazeka-decision-flash-v1-F16.gguf",
+      "size_bytes": 3775706784,
+      "load_sec": 4.22,
+      "eval_sec": 16.28,
+      "kor_test": {
+        "overall": {
+          "count": 100,
+          "accuracy": 0.87,
+          "soft_nll": 0.471161,
+          "hard_nll": 0.384615,
+          "brier": 0.14791,
+          "ece": 0.050835,
+          "tvd": 0.162279
+        },
+        "by_type": {
+          "choice": {
+            "count": 36,
+            "accuracy": 0.888889,
+            "soft_nll": 0.428462,
+            "hard_nll": 0.323604,
+            "brier": 0.133879,
+            "ece": 0.080865,
+            "tvd": 0.146065
+          },
+          "noul": {
+            "count": 43,
+            "accuracy": 0.930233,
+            "soft_nll": 0.238991,
+            "hard_nll": 0.171471,
+            "brier": 0.091478,
+            "ece": 0.043273,
+            "tvd": 0.073346
+          },
+          "score": {
+            "count": 21,
+            "accuracy": 0.714286,
+            "soft_nll": 1.019755,
+            "hard_nll": 0.925642,
+            "brier": 0.287512,
+            "ece": 0.171199,
+            "tvd": 0.372177
+          }
+        }
+      },
+      "simetri_test": {
+        "overall": {
+          "count": 36,
+          "accuracy": 0.916667,
+          "soft_nll": 0.388588,
+          "hard_nll": 0.283159,
+          "brier": 0.112879,
+          "ece": 0.1354,
+          "tvd": 0.137307
+        },
+        "by_type": {
+          "choice": {
+            "count": 36,
+            "accuracy": 0.916667,
+            "soft_nll": 0.388588,
+            "hard_nll": 0.283159,
+            "brier": 0.112879,
+            "ece": 0.1354,
+            "tvd": 0.137307
+          }
+        }
+      },
+      "symmetry": {
+        "matched_pairs": 36,
+        "symmetry_choice_match": 0.972222,
+        "symmetry_mean_l1": 0.059429,
+        "symmetry_max_l1": 0.272096
+      },
+      "sample_probs": {
+        "kor_destek_01": [
+          0.0091,
+          0.0136,
+          0.015,
+          0.9623
+        ],
+        "kor_destek_02": [
+          0.9556,
+          0.0444
+        ],
+        "kor_destek_03": [
+          0.8963,
+          0.0355,
+          0.0493,
+          0.0189
+        ],
+        "kor_destek_04": [
+          0.0686,
+          0.2237,
+          0.549,
+          0.1586
+        ],
+        "kor_destek_05": [
+          0.0392,
+          0.9307,
+          0.0166,
+          0.0135
+        ]
+      },
+      "sha256": "6500c16502e3c652532b5510aaec91517611d7bcf5788974a2200f10f4632b30"
+    }
+  }
+}
