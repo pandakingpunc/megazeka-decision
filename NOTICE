@@ -7,11 +7,16 @@ CC BY-NC-SA 4.0 lisansı altındadır.
 
 Üçüncü Taraf Atıflar ve Taban Lisanslar:
 ----------------------------------------
-1. Taban Karar Modeli: Mapika/decider-2b (Apache License 2.0)
-   - Temel Dil Modeli: Qwen/Qwen3.5-2B-Base (Alibaba Cloud, Apache License 2.0)
-   - Çıkarım/Format Kütüphanesi: Mapika/decider (Apache License 2.0)
-   - https://huggingface.co/Mapika/decider-2b
-   - https://github.com/Mapika/decider
+1. Taban Karar Modelleri:
+   a) Megazeka-Decision Flash v1: Mapika/decider-2b (Apache License 2.0)
+      - Temel Dil Modeli: Qwen/Qwen3.5-2B-Base (Alibaba Cloud, Apache License 2.0)
+      - Çıkarım/Format Kütüphanesi: Mapika/decider (Apache License 2.0)
+      - https://huggingface.co/Mapika/decider-2b
+      - https://github.com/Mapika/decider
+   b) Megazeka-Decision Pro v1: t-tech/T-Decision-1-4B (T-Tech, Apache License 2.0)
+      - Temel Dil Modeli: Qwen/Qwen3.5-4B (Alibaba Cloud, Apache License 2.0, is_causal=False, untied lm_head + frozen vision encoder)
+      - Etiket ve İstem Sözleşmesi: oss-new256-ascii-v1 / tdecision_adapter.py / tdecision_systemone.jinja (Apache License 2.0)
+      - https://huggingface.co/t-tech/T-Decision-1-4B
 
 2. Eğitimde Kullanılan Açık Karar Veri Seti: cisimcik/turkish-decisions-max-19k
    - Üretilen belgeler, tüm sorular ve soft-label olasılık etiketleri: Apache License 2.0

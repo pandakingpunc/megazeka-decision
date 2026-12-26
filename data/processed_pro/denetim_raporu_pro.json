@@ -1,0 +1,332 @@
+{
+  "counts": {
+    "train_base": 14422,
+    "ozgun_pro_added": 240,
+    "train_pro_all_clean": 14662,
+    "train_pro_strict_cc": 10332,
+    "val": 1371,
+    "test_in": 1349,
+    "kor_test": 100,
+    "simetri_test": 36,
+    "total_megazeka_original_train": 393
+  },
+  "audit_ozgun_pro": {
+    "name": "ozgun_pro_train",
+    "rows": 240,
+    "unique_docs": 240,
+    "qtypes": {
+      "score": 132,
+      "noul": 50,
+      "choice": 58
+    },
+    "licenses": {
+      "CC-BY-NC-SA-4.0": 240
+    },
+    "tiers": {
+      "strict_ok": 240
+    },
+    "sources": {
+      "megazeka_original": 240
+    },
+    "top_skills": [
+      [
+        "factuality_score",
+        48
+      ],
+      [
+        "risk_score",
+        48
+      ],
+      [
+        "security",
+        48
+      ],
+      [
+        "routing_score",
+        24
+      ],
+      [
+        "nli",
+        22
+      ],
+      [
+        "pragmatics",
+        14
+      ],
+      [
+        "routing",
+        12
+      ],
+      [
+        "coding",
+        6
+      ],
+      [
+        "assistant_judge",
+        6
+      ],
+      [
+        "grammar",
+        5
+      ],
+      [
+        "policy_gate",
+        4
+      ],
+      [
+        "tool_calling",
+        3
+      ]
+    ],
+    "lang_modes": {
+      "tr/tr": 240
+    },
+    "registers": {
+      "natural": 240
+    },
+    "difficulties": {
+      "determined": 240
+    },
+    "noul_true_ratio": 0.5,
+    "choice_gold_pos_top6": {
+      "2": 17,
+      "1": 13,
+      "0": 12,
+      "3": 10,
+      "4": 6
+    },
+    "opt_count_min_max": [
+      2,
+      5
+    ],
+    "opt_gt_10": 0,
+    "bad_probs": 0,
+    "empty_states": 0,
+    "dup_state_question_pairs": 0,
+    "high_disagreement_ge_025": 0,
+    "very_high_disagreement_ge_040": 0,
+    "mean_max_prob": 0.9135,
+    "mean_norm_entropy": 0.2412,
+    "state_chars_p50_p90_p99_max": [
+      130,
+      220,
+      279,
+      290
+    ],
+    "states_gt_8000_chars": 0,
+    "states_gt_16000_chars": 0
+  },
+  "audit_train_pro_all": {
+    "name": "train_pro_all_clean",
+    "rows": 14662,
+    "unique_docs": 1335,
+    "qtypes": {
+      "score": 3361,
+      "noul": 5571,
+      "choice": 5730
+    },
+    "licenses": {
+      "Apache-2.0": 8405,
+      "MIT": 412,
+      "CC-BY-4.0": 1122,
+      "ODC-By-1.0": 4330,
+      "CC-BY-NC-SA-4.0": 393
+    },
+    "tiers": {
+      "strict_ok": 10332,
+      "train_only_odc": 4330
+    },
+    "sources": {
+      "generated": 8354,
+      "bigcode/commitpackft": 128,
+      "nebius/SWE-agent-trajectories": 368,
+      "PersonalAILab/AFM-WebAgent-SFT-Dataset": 51,
+      "HuggingFaceFW/fineweb-2": 3717,
+      "YvanCarre/Loghub_dataset": 80,
+      "Ethosoft/Turkish-Recipe-Corpus": 529,
+      "HuggingFaceFW/fineweb-edu": 613,
+      "emreseyhan/Turkish-customer-service-conversations": 225,
+      "isakulaksiz/turkish-fake-news-detection": 204,
+      "megazeka_original": 393
+    },
+    "top_skills": [
+      [
+        "documents",
+        4624
+      ],
+      [
+        "general",
+        1354
+      ],
+      [
+        "translation",
+        1205
+      ],
+      [
+        "summarization",
+        1168
+      ],
+      [
+        "reading_qa",
+        857
+      ],
+      [
+        "coding",
+        780
+      ],
+      [
+        "nli",
+        703
+      ],
+      [
+        "computer_use",
+        696
+      ],
+      [
+        "instruction_following",
+        646
+      ],
+      [
+        "messy_data",
+        567
+      ],
+      [
+        "assistant_judge",
+        497
+      ],
+      [
+        "grammar",
+        283
+      ],
+      [
+        "odd_inputs",
+        269
+      ],
+      [
+        "tool_calling",
+        205
+      ],
+      [
+        "exam_mcqa",
+        196
+      ],
+      [
+        "game_agent",
+        151
+      ],
+      [
+        "problem_solving",
+        125
+      ],
+      [
+        "pragmatics",
+        99
+      ],
+      [
+        "security",
+        62
+      ],
+      [
+        "risk_score",
+        60
+      ]
+    ],
+    "lang_modes": {
+      "tr/tr": 11121,
+      "en/en": 1274,
+      "en/tr": 612,
+      "tr/en": 135,
+      "mixed": 293,
+      "az/tr": 16,
+      "ar/tr": 14,
+      "en>tr/tr": 695,
+      "xx>tr/tr": 170,
+      "tr>en/tr": 332
+    },
+    "registers": {
+      "formal": 3716,
+      "colloquial": 3459,
+      "real": 5915,
+      "typo-heavy": 285,
+      "OCR noise": 102,
+      "no-diacritics": 508,
+      "TR-EN code-switching": 109,
+      "ASR transcript": 175,
+      "natural": 393
+    },
+    "difficulties": {
+      "determined": 5219,
+      "leaning": 4088,
+      "open": 1400,
+      "mixed": 2421,
+      "undetermined": 1074,
+      "conflicting": 460
+    },
+    "noul_true_ratio": 0.5241,
+    "choice_gold_pos_top6": {
+      "0": 1285,
+      "1": 1205,
+      "2": 1093,
+      "3": 778,
+      "4": 457,
+      "5": 272
+    },
+    "opt_count_min_max": [
+      2,
+      231
+    ],
+    "opt_gt_10": 763,
+    "bad_probs": 0,
+    "empty_states": 0,
+    "dup_state_question_pairs": 1,
+    "high_disagreement_ge_025": 1172,
+    "very_high_disagreement_ge_040": 776,
+    "mean_max_prob": 0.8646,
+    "mean_norm_entropy": 0.3364,
+    "state_chars_p50_p90_p99_max": [
+      2184,
+      4712,
+      9243,
+      19586
+    ],
+    "states_gt_8000_chars": 316,
+    "states_gt_16000_chars": 16
+  },
+  "leakage": {
+    "train_pro_all_vs_val_doc_overlap": 0,
+    "train_pro_all_vs_test_in_doc_overlap": 0,
+    "ozgun_pro_vs_kor_test": {
+      "doc_id_overlap": 0,
+      "exact_state_overlap": 0,
+      "near_dup_jaccard_ge_050": 0,
+      "max_jaccard_similarity": 0.1972
+    },
+    "train_pro_all_vs_kor_test": {
+      "doc_id_overlap": 0,
+      "exact_state_overlap": 0,
+      "near_dup_jaccard_ge_050": 0,
+      "max_jaccard_similarity": 0.1972
+    },
+    "ozgun_pro_vs_val": {
+      "doc_id_overlap": 0,
+      "exact_state_overlap": 0,
+      "near_dup_jaccard_ge_050": 0,
+      "max_jaccard_similarity": 0.04
+    },
+    "ozgun_pro_vs_test_in": {
+      "doc_id_overlap": 0,
+      "exact_state_overlap": 0,
+      "near_dup_jaccard_ge_050": 0,
+      "max_jaccard_similarity": 0.0429
+    }
+  },
+  "sha256": {
+    "train_pro_all_clean.jsonl": "81fab08fd7aecab07125abf4d52080c40fcbc7bb10b896f3e69f066019faa203",
+    "train_pro_strict_cc.jsonl": "0600c9eccbad952b36844c905215c5ea4962696f5fa0daf906e29d7c558ea633",
+    "val.jsonl": "1d898ead1245bfab5eed0f362688d54f4bd95829f577c07133b825578304903b",
+    "test_in.jsonl": "ee65cae7d6ea7123c9d198f81b47edfc3097ce7630ec003e5923fd646b363d78",
+    "ozgun_pro_train.jsonl": "d864ee7b0be301da759d79f71e17fd5d21cd5ee8539127a5d5f0721efb449694",
+    "kor_test.jsonl": "4f5bd104bea16f779ad8c1e42809d82ecd5acc77cdd3c2c39b60d402f80d9959",
+    "simetri_test.jsonl": "7783012b1db0160cf0d02ad2fee66a393ce166117b190e0a891d1e20af55a983"
+  }
+}

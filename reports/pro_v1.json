@@ -1,0 +1,2672 @@
+{
+  "metadata": {
+    "model": "/content/work_pro/outputs/pro_v1/merged_bf16",
+    "lora": null,
+    "prompt_format": "t-decision-1",
+    "eff_batch_size": 8,
+    "elapsed_sec": 578.7,
+    "timestamp": "2026-12-26T15:26:58.157404+00:00"
+  },
+  "raw": {
+    "val": {
+      "n": 1371,
+      "accuracy": 0.902261,
+      "soft_nll": 0.518189,
+      "hard_nll": 0.302759,
+      "brier": 0.057951,
+      "ece": 0.05899,
+      "tvd": 0.101985,
+      "mean_label_mass": 0.999799,
+      "by_type": {
+        "choice": {
+          "n": 545,
+          "accuracy": 0.926606,
+          "soft_nll": 0.565764,
+          "hard_nll": 0.285834,
+          "brier": 0.07133,
+          "ece": 0.071929,
+          "tvd": 0.113114,
+          "mean_label_mass": 0.999732
+        },
+        "noul": {
+          "n": 528,
+          "accuracy": 0.973485,
+          "soft_nll": 0.236291,
+          "hard_nll": 0.109211,
+          "brier": 0.028836,
+          "ece": 0.04533,
+          "tvd": 0.047492,
+          "mean_label_mass": 0.999918
+        },
+        "score": {
+          "n": 298,
+          "accuracy": 0.731544,
+          "soft_nll": 0.930652,
+          "hard_nll": 0.676644,
+          "brier": 0.085071,
+          "ece": 0.080885,
+          "tvd": 0.178184,
+          "mean_label_mass": 0.99971
+        }
+      },
+      "by_skill": {
+        "assistant_judge": {
+          "n": 51,
+          "accuracy": 0.862745,
+          "soft_nll": 0.445381,
+          "hard_nll": 0.295841,
+          "brier": 0.043527,
+          "ece": 0.068837,
+          "tvd": 0.074468,
+          "mean_label_mass": 0.999846
+        },
+        "coding": {
+          "n": 74,
+          "accuracy": 0.905405,
+          "soft_nll": 0.443509,
+          "hard_nll": 0.269737,
+          "brier": 0.049175,
+          "ece": 0.085032,
+          "tvd": 0.097886,
+          "mean_label_mass": 0.99979
+        },
+        "computer_use": {
+          "n": 72,
+          "accuracy": 0.875,
+          "soft_nll": 0.607974,
+          "hard_nll": 0.389059,
+          "brier": 0.073941,
+          "ece": 0.084846,
+          "tvd": 0.113482,
+          "mean_label_mass": 0.999834
+        },
+        "documents": {
+          "n": 442,
+          "accuracy": 0.902715,
+          "soft_nll": 0.54835,
+          "hard_nll": 0.310993,
+          "brier": 0.0529,
+          "ece": 0.069008,
+          "tvd": 0.101989,
+          "mean_label_mass": 0.99979
+        },
+        "exam_mcqa": {
+          "n": 14,
+          "accuracy": 0.928571,
+          "soft_nll": 0.565677,
+          "hard_nll": 0.373088,
+          "brier": 0.12508,
+          "ece": 0.14917,
+          "tvd": 0.14208,
+          "mean_label_mass": 0.999613
+        },
+        "game_agent": {
+          "n": 15,
+          "accuracy": 0.933333,
+          "soft_nll": 0.449419,
+          "hard_nll": 0.312753,
+          "brier": 0.026971,
+          "ece": 0.151759,
+          "tvd": 0.091672,
+          "mean_label_mass": 0.999797
+        },
+        "general": {
+          "n": 129,
+          "accuracy": 0.914729,
+          "soft_nll": 0.588773,
+          "hard_nll": 0.335671,
+          "brier": 0.033342,
+          "ece": 0.099521,
+          "tvd": 0.086872,
+          "mean_label_mass": 0.999737
+        },
+        "grammar": {
+          "n": 28,
+          "accuracy": 0.714286,
+          "soft_nll": 0.792893,
+          "hard_nll": 0.63661,
+          "brier": 0.24201,
+          "ece": 0.17568,
+          "tvd": 0.244623,
+          "mean_label_mass": 0.999842
+        },
+        "instruction_following": {
+          "n": 61,
+          "accuracy": 0.967213,
+          "soft_nll": 0.331558,
+          "hard_nll": 0.169983,
+          "brier": 0.023428,
+          "ece": 0.099252,
+          "tvd": 0.063381,
+          "mean_label_mass": 0.999754
+        },
+        "messy_data": {
+          "n": 72,
+          "accuracy": 0.902778,
+          "soft_nll": 0.415033,
+          "hard_nll": 0.250294,
+          "brier": 0.04858,
+          "ece": 0.095737,
+          "tvd": 0.090655,
+          "mean_label_mass": 0.999857
+        },
+        "nli": {
+          "n": 75,
+          "accuracy": 0.92,
+          "soft_nll": 0.455336,
+          "hard_nll": 0.214082,
+          "brier": 0.066834,
+          "ece": 0.107633,
+          "tvd": 0.097717,
+          "mean_label_mass": 0.999845
+        },
+        "odd_inputs": {
+          "n": 26,
+          "accuracy": 0.961538,
+          "soft_nll": 0.59114,
+          "hard_nll": 0.285631,
+          "brier": 0.069407,
+          "ece": 0.148683,
+          "tvd": 0.117378,
+          "mean_label_mass": 0.999803
+        },
+        "pragmatics": {
+          "n": 7,
+          "accuracy": 0.857143,
+          "soft_nll": 0.786776,
+          "hard_nll": 0.373472,
+          "brier": 0.086726,
+          "ece": 0.142945,
+          "tvd": 0.148587,
+          "mean_label_mass": 0.999608
+        },
+        "problem_solving": {
+          "n": 17,
+          "accuracy": 1.0,
+          "soft_nll": 0.106639,
+          "hard_nll": 0.069581,
+          "brier": 0.016419,
+          "ece": 0.06227,
+          "tvd": 0.051937,
+          "mean_label_mass": 0.999899
+        },
+        "reading_qa": {
+          "n": 65,
+          "accuracy": 0.953846,
+          "soft_nll": 0.344615,
+          "hard_nll": 0.186449,
+          "brier": 0.020093,
+          "ece": 0.088717,
+          "tvd": 0.051361,
+          "mean_label_mass": 0.99989
+        },
+        "summarization": {
+          "n": 91,
+          "accuracy": 0.923077,
+          "soft_nll": 0.571434,
+          "hard_nll": 0.282312,
+          "brier": 0.063923,
+          "ece": 0.103998,
+          "tvd": 0.111974,
+          "mean_label_mass": 0.99983
+        },
+        "tool_calling": {
+          "n": 18,
+          "accuracy": 1.0,
+          "soft_nll": 0.270551,
+          "hard_nll": 0.103824,
+          "brier": 0.006401,
+          "ece": 0.092425,
+          "tvd": 0.03681,
+          "mean_label_mass": 0.999883
+        },
+        "translation": {
+          "n": 114,
+          "accuracy": 0.824561,
+          "soft_nll": 0.611638,
+          "hard_nll": 0.422576,
+          "brier": 0.103381,
+          "ece": 0.080715,
+          "tvd": 0.151077,
+          "mean_label_mass": 0.999744
+        }
+      }
+    },
+    "test_in": {
+      "n": 1349,
+      "accuracy": 0.896219,
+      "soft_nll": 0.546716,
+      "hard_nll": 0.320134,
+      "brier": 0.069394,
+      "ece": 0.061078,
+      "tvd": 0.109066,
+      "mean_label_mass": 0.999784,
+      "by_type": {
+        "choice": {
+          "n": 533,
+          "accuracy": 0.913696,
+          "soft_nll": 0.626794,
+          "hard_nll": 0.32893,
+          "brier": 0.075689,
+          "ece": 0.077083,
+          "tvd": 0.120479,
+          "mean_label_mass": 0.999676
+        },
+        "noul": {
+          "n": 538,
+          "accuracy": 0.951673,
+          "soft_nll": 0.294422,
+          "hard_nll": 0.152412,
+          "brier": 0.052351,
+          "ece": 0.035541,
+          "tvd": 0.062456,
+          "mean_label_mass": 0.99991
+        },
+        "score": {
+          "n": 278,
+          "accuracy": 0.755396,
+          "soft_nll": 0.881437,
+          "hard_nll": 0.627853,
+          "brier": 0.090308,
+          "ece": 0.096351,
+          "tvd": 0.177388,
+          "mean_label_mass": 0.999748
+        }
+      },
+      "by_skill": {
+        "assistant_judge": {
+          "n": 58,
+          "accuracy": 0.931034,
+          "soft_nll": 0.479971,
+          "hard_nll": 0.253618,
+          "brier": 0.058616,
+          "ece": 0.08547,
+          "tvd": 0.090265,
+          "mean_label_mass": 0.999871
+        },
+        "coding": {
+          "n": 69,
+          "accuracy": 0.985507,
+          "soft_nll": 0.282973,
+          "hard_nll": 0.116185,
+          "brier": 0.017309,
+          "ece": 0.078722,
+          "tvd": 0.051161,
+          "mean_label_mass": 0.999872
+        },
+        "computer_use": {
+          "n": 68,
+          "accuracy": 0.985294,
+          "soft_nll": 0.334687,
+          "hard_nll": 0.127233,
+          "brier": 0.019233,
+          "ece": 0.098069,
+          "tvd": 0.06024,
+          "mean_label_mass": 0.999786
+        },
+        "documents": {
+          "n": 437,
+          "accuracy": 0.901602,
+          "soft_nll": 0.571749,
+          "hard_nll": 0.308846,
+          "brier": 0.054857,
+          "ece": 0.079843,
+          "tvd": 0.099945,
+          "mean_label_mass": 0.999789
+        },
+        "exam_mcqa": {
+          "n": 17,
+          "accuracy": 0.882353,
+          "soft_nll": 0.679484,
+          "hard_nll": 0.332231,
+          "brier": 0.110747,
+          "ece": 0.11369,
+          "tvd": 0.149952,
+          "mean_label_mass": 0.999563
+        },
+        "game_agent": {
+          "n": 16,
+          "accuracy": 0.9375,
+          "soft_nll": 0.377741,
+          "hard_nll": 0.259382,
+          "brier": 0.032182,
+          "ece": 0.116837,
+          "tvd": 0.094074,
+          "mean_label_mass": 0.999867
+        },
+        "general": {
+          "n": 123,
+          "accuracy": 0.861789,
+          "soft_nll": 0.640652,
+          "hard_nll": 0.405671,
+          "brier": 0.058417,
+          "ece": 0.12209,
+          "tvd": 0.12199,
+          "mean_label_mass": 0.999622
+        },
+        "grammar": {
+          "n": 26,
+          "accuracy": 0.653846,
+          "soft_nll": 1.056389,
+          "hard_nll": 0.926952,
+          "brier": 0.377321,
+          "ece": 0.173678,
+          "tvd": 0.328665,
+          "mean_label_mass": 0.999833
+        },
+        "instruction_following": {
+          "n": 56,
+          "accuracy": 0.857143,
+          "soft_nll": 0.572565,
+          "hard_nll": 0.397005,
+          "brier": 0.121518,
+          "ece": 0.070107,
+          "tvd": 0.137185,
+          "mean_label_mass": 0.999837
+        },
+        "messy_data": {
+          "n": 63,
+          "accuracy": 0.857143,
+          "soft_nll": 0.499968,
+          "hard_nll": 0.40842,
+          "brier": 0.158136,
+          "ece": 0.095793,
+          "tvd": 0.165753,
+          "mean_label_mass": 0.999776
+        },
+        "nli": {
+          "n": 73,
+          "accuracy": 0.90411,
+          "soft_nll": 0.524994,
+          "hard_nll": 0.292027,
+          "brier": 0.063751,
+          "ece": 0.101025,
+          "tvd": 0.088926,
+          "mean_label_mass": 0.999871
+        },
+        "odd_inputs": {
+          "n": 33,
+          "accuracy": 0.878788,
+          "soft_nll": 0.544176,
+          "hard_nll": 0.34578,
+          "brier": 0.059882,
+          "ece": 0.117855,
+          "tvd": 0.110759,
+          "mean_label_mass": 0.999758
+        },
+        "pragmatics": {
+          "n": 12,
+          "accuracy": 0.75,
+          "soft_nll": 0.811621,
+          "hard_nll": 0.692975,
+          "brier": 0.182845,
+          "ece": 0.285111,
+          "tvd": 0.206032,
+          "mean_label_mass": 0.999773
+        },
+        "problem_solving": {
+          "n": 16,
+          "accuracy": 1.0,
+          "soft_nll": 0.212175,
+          "hard_nll": 0.087313,
+          "brier": 0.009444,
+          "ece": 0.081494,
+          "tvd": 0.048664,
+          "mean_label_mass": 0.999897
+        },
+        "reading_qa": {
+          "n": 65,
+          "accuracy": 0.938462,
+          "soft_nll": 0.366041,
+          "hard_nll": 0.17174,
+          "brier": 0.04,
+          "ece": 0.095784,
+          "tvd": 0.073328,
+          "mean_label_mass": 0.999871
+        },
+        "summarization": {
+          "n": 100,
+          "accuracy": 0.9,
+          "soft_nll": 0.558859,
+          "hard_nll": 0.332028,
+          "brier": 0.07537,
+          "ece": 0.064969,
+          "tvd": 0.101176,
+          "mean_label_mass": 0.999799
+        },
+        "tool_calling": {
+          "n": 13,
+          "accuracy": 1.0,
+          "soft_nll": 0.238569,
+          "hard_nll": 0.115011,
+          "brier": 0.026748,
+          "ece": 0.097054,
+          "tvd": 0.060563,
+          "mean_label_mass": 0.999886
+        },
+        "translation": {
+          "n": 104,
+          "accuracy": 0.836538,
+          "soft_nll": 0.749263,
+          "hard_nll": 0.437065,
+          "brier": 0.078054,
+          "ece": 0.126255,
+          "tvd": 0.151875,
+          "mean_label_mass": 0.999685
+        }
+      }
+    },
+    "kor_test": {
+      "n": 100,
+      "accuracy": 0.98,
+      "soft_nll": 0.245041,
+      "hard_nll": 0.106704,
+      "brier": 0.009849,
+      "ece": 0.078764,
+      "tvd": 0.042504,
+      "mean_label_mass": 0.999902,
+      "by_type": {
+        "choice": {
+          "n": 36,
+          "accuracy": 1.0,
+          "soft_nll": 0.205089,
+          "hard_nll": 0.071252,
+          "brier": 0.005045,
+          "ece": 0.066549,
+          "tvd": 0.03261,
+          "mean_label_mass": 0.999901
+        },
+        "noul": {
+          "n": 43,
+          "accuracy": 1.0,
+          "soft_nll": 0.120187,
+          "hard_nll": 0.040943,
+          "brier": 0.001354,
+          "ece": 0.039761,
+          "tvd": 0.016672,
+          "mean_label_mass": 0.999941
+        },
+        "score": {
+          "n": 21,
+          "accuracy": 0.904762,
+          "soft_nll": 0.569185,
+          "hard_nll": 0.302131,
+          "brier": 0.035481,
+          "ece": 0.179567,
+          "tvd": 0.112356,
+          "mean_label_mass": 0.999826
+        }
+      },
+      "by_skill": {
+        "assistant_judge": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.509809,
+          "hard_nll": 0.245434,
+          "brier": 0.00695,
+          "ece": 0.217635,
+          "tvd": 0.067635,
+          "mean_label_mass": 0.999762
+        },
+        "coding": {
+          "n": 7,
+          "accuracy": 1.0,
+          "soft_nll": 0.231144,
+          "hard_nll": 0.116502,
+          "brier": 0.018188,
+          "ece": 0.096054,
+          "tvd": 0.055513,
+          "mean_label_mass": 0.99991
+        },
+        "documents": {
+          "n": 5,
+          "accuracy": 1.0,
+          "soft_nll": 0.340949,
+          "hard_nll": 0.099949,
+          "brier": 0.004318,
+          "ece": 0.093973,
+          "tvd": 0.045598,
+          "mean_label_mass": 0.999863
+        },
+        "factuality_score": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.286033,
+          "hard_nll": 0.17822,
+          "brier": 0.025363,
+          "ece": 0.163021,
+          "tvd": 0.118021,
+          "mean_label_mass": 0.999898
+        },
+        "general": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.144612,
+          "hard_nll": 0.03055,
+          "brier": 5.6e-05,
+          "ece": 0.030085,
+          "tvd": 0.005576,
+          "mean_label_mass": 0.999928
+        },
+        "grammar": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.164521,
+          "hard_nll": 0.052958,
+          "brier": 0.00124,
+          "ece": 0.051467,
+          "tvd": 0.018838,
+          "mean_label_mass": 0.99992
+        },
+        "instruction_following": {
+          "n": 5,
+          "accuracy": 1.0,
+          "soft_nll": 0.201444,
+          "hard_nll": 0.088194,
+          "brier": 0.005733,
+          "ece": 0.082863,
+          "tvd": 0.04145,
+          "mean_label_mass": 0.999925
+        },
+        "messy_data": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.146735,
+          "hard_nll": 0.048819,
+          "brier": 0.001757,
+          "ece": 0.04754,
+          "tvd": 0.024917,
+          "mean_label_mass": 0.999922
+        },
+        "nli": {
+          "n": 9,
+          "accuracy": 1.0,
+          "soft_nll": 0.14758,
+          "hard_nll": 0.050635,
+          "brier": 0.001313,
+          "ece": 0.049,
+          "tvd": 0.021933,
+          "mean_label_mass": 0.999934
+        },
+        "odd_inputs": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.601123,
+          "hard_nll": 0.441123,
+          "brier": 0.106307,
+          "ece": 0.356686,
+          "tvd": 0.236686,
+          "mean_label_mass": 0.999791
+        },
+        "policy_gate": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.130411,
+          "hard_nll": 0.077911,
+          "brier": 0.008003,
+          "ece": 0.074389,
+          "tvd": 0.054389,
+          "mean_label_mass": 0.99993
+        },
+        "pragmatics": {
+          "n": 8,
+          "accuracy": 1.0,
+          "soft_nll": 0.173909,
+          "hard_nll": 0.069066,
+          "brier": 0.004598,
+          "ece": 0.065232,
+          "tvd": 0.032482,
+          "mean_label_mass": 0.999906
+        },
+        "problem_solving": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.145759,
+          "hard_nll": 0.026071,
+          "brier": 0.000193,
+          "ece": 0.025662,
+          "tvd": 0.010281,
+          "mean_label_mass": 0.999928
+        },
+        "reading_qa": {
+          "n": 9,
+          "accuracy": 1.0,
+          "soft_nll": 0.134805,
+          "hard_nll": 0.040916,
+          "brier": 0.000851,
+          "ece": 0.039843,
+          "tvd": 0.014674,
+          "mean_label_mass": 0.999946
+        },
+        "risk_score": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.296582,
+          "hard_nll": 0.176165,
+          "brier": 0.025436,
+          "ece": 0.159419,
+          "tvd": 0.109419,
+          "mean_label_mass": 0.999768
+        },
+        "routing": {
+          "n": 10,
+          "accuracy": 1.0,
+          "soft_nll": 0.172617,
+          "hard_nll": 0.05493,
+          "brier": 0.001212,
+          "ece": 0.053158,
+          "tvd": 0.023693,
+          "mean_label_mass": 0.999917
+        },
+        "routing_score": {
+          "n": 2,
+          "accuracy": 0.5,
+          "soft_nll": 0.601105,
+          "hard_nll": 0.477355,
+          "brier": 0.017883,
+          "ece": 0.291055,
+          "tvd": 0.073586,
+          "mean_label_mass": 0.999885
+        },
+        "security": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.113047,
+          "hard_nll": 0.034766,
+          "brier": 0.00031,
+          "ece": 0.034044,
+          "tvd": 0.011666,
+          "mean_label_mass": 0.999934
+        },
+        "sentiment_score": {
+          "n": 5,
+          "accuracy": 1.0,
+          "soft_nll": 0.927472,
+          "hard_nll": 0.427847,
+          "brier": 0.021474,
+          "ece": 0.340847,
+          "tvd": 0.10877,
+          "mean_label_mass": 0.999785
+        },
+        "summarization": {
+          "n": 2,
+          "accuracy": 0.5,
+          "soft_nll": 0.615072,
+          "hard_nll": 0.473197,
+          "brier": 0.158434,
+          "ece": 0.255829,
+          "tvd": 0.231346,
+          "mean_label_mass": 0.999784
+        },
+        "tool_calling": {
+          "n": 8,
+          "accuracy": 1.0,
+          "soft_nll": 0.184401,
+          "hard_nll": 0.046745,
+          "brier": 0.000776,
+          "ece": 0.045481,
+          "tvd": 0.017157,
+          "mean_label_mass": 0.999925
+        },
+        "translation": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.178507,
+          "hard_nll": 0.046007,
+          "brier": 0.001032,
+          "ece": 0.044759,
+          "tvd": 0.020718,
+          "mean_label_mass": 0.99992
+        }
+      }
+    },
+    "simetri_test": {
+      "n": 36,
+      "accuracy": 1.0,
+      "soft_nll": 0.204661,
+      "hard_nll": 0.069643,
+      "brier": 0.004936,
+      "ece": 0.065217,
+      "tvd": 0.031441,
+      "mean_label_mass": 0.999908,
+      "by_type": {
+        "choice": {
+          "n": 36,
+          "accuracy": 1.0,
+          "soft_nll": 0.204661,
+          "hard_nll": 0.069643,
+          "brier": 0.004936,
+          "ece": 0.065217,
+          "tvd": 0.031441,
+          "mean_label_mass": 0.999908
+        }
+      },
+      "by_skill": {
+        "coding": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.124137,
+          "hard_nll": 0.035595,
+          "brier": 0.000348,
+          "ece": 0.034958,
+          "tvd": 0.015491,
+          "mean_label_mass": 0.999904
+        },
+        "documents": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.24279,
+          "hard_nll": 0.075915,
+          "brier": 0.001039,
+          "ece": 0.073068,
+          "tvd": 0.025258,
+          "mean_label_mass": 0.999903
+        },
+        "general": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.144803,
+          "hard_nll": 0.03199,
+          "brier": 7.1e-05,
+          "ece": 0.031477,
+          "tvd": 0.006711,
+          "mean_label_mass": 0.999927
+        },
+        "grammar": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.232733,
+          "hard_nll": 0.043983,
+          "brier": 7.5e-05,
+          "ece": 0.04303,
+          "tvd": 0.00697,
+          "mean_label_mass": 0.99994
+        },
+        "instruction_following": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.215238,
+          "hard_nll": 0.046488,
+          "brier": 0.000226,
+          "ece": 0.045424,
+          "tvd": 0.012449,
+          "mean_label_mass": 0.999938
+        },
+        "messy_data": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.214572,
+          "hard_nll": 0.034572,
+          "brier": 0.000162,
+          "ece": 0.033982,
+          "tvd": 0.010529,
+          "mean_label_mass": 0.99993
+        },
+        "nli": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.230771,
+          "hard_nll": 0.094521,
+          "brier": 0.004201,
+          "ece": 0.089574,
+          "tvd": 0.046241,
+          "mean_label_mass": 0.999895
+        },
+        "odd_inputs": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.57249,
+          "hard_nll": 0.38749,
+          "brier": 0.081689,
+          "ece": 0.321242,
+          "tvd": 0.202949,
+          "mean_label_mass": 0.999864
+        },
+        "pragmatics": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.269594,
+          "hard_nll": 0.137928,
+          "brier": 0.020201,
+          "ece": 0.125406,
+          "tvd": 0.082317,
+          "mean_label_mass": 0.999868
+        },
+        "problem_solving": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.17329,
+          "hard_nll": 0.022665,
+          "brier": 0.000204,
+          "ece": 0.02238,
+          "tvd": 0.011536,
+          "mean_label_mass": 0.99994
+        },
+        "reading_qa": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.180039,
+          "hard_nll": 0.058372,
+          "brier": 0.00195,
+          "ece": 0.056294,
+          "tvd": 0.028789,
+          "mean_label_mass": 0.999913
+        },
+        "routing": {
+          "n": 7,
+          "accuracy": 1.0,
+          "soft_nll": 0.187584,
+          "hard_nll": 0.060888,
+          "brier": 0.001263,
+          "ece": 0.058877,
+          "tvd": 0.02602,
+          "mean_label_mass": 0.999891
+        },
+        "security": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.120648,
+          "hard_nll": 0.028148,
+          "brier": 8.7e-05,
+          "ece": 0.027755,
+          "tvd": 0.007755,
+          "mean_label_mass": 0.999945
+        },
+        "tool_calling": {
+          "n": 6,
+          "accuracy": 1.0,
+          "soft_nll": 0.193939,
+          "hard_nll": 0.04998,
+          "brier": 0.000647,
+          "ece": 0.048615,
+          "tvd": 0.017259,
+          "mean_label_mass": 0.999927
+        }
+      }
+    },
+    "symmetry": {
+      "pairs": 36,
+      "symmetry_choice_match": 1.0,
+      "symmetry_mean_l1": 0.020437,
+      "symmetry_max_l1": 0.113172
+    }
+  },
+  "calibration": {
+    "fitted": true,
+    "fitted_on": "val",
+    "temperature": 1.05551,
+    "temperature_by_type": {
+      "choice": 1.05551,
+      "noul": 1.01646,
+      "score": 1.09493
+    }
+  },
+  "calibrated": {
+    "val": {
+      "n": 1371,
+      "accuracy": 0.902261,
+      "soft_nll": 0.517093,
+      "hard_nll": 0.313094,
+      "brier": 0.057357,
+      "ece": 0.07044,
+      "tvd": 0.105499,
+      "mean_label_mass": 0.999799,
+      "by_type": {
+        "choice": {
+          "n": 545,
+          "accuracy": 0.926606,
+          "soft_nll": 0.564503,
+          "hard_nll": 0.299294,
+          "brier": 0.070819,
+          "ece": 0.085033,
+          "tvd": 0.118707,
+          "mean_label_mass": 0.999732
+        },
+        "noul": {
+          "n": 528,
+          "accuracy": 0.973485,
+          "soft_nll": 0.236216,
+          "hard_nll": 0.111194,
+          "brier": 0.028764,
+          "ece": 0.04754,
+          "tvd": 0.048105,
+          "mean_label_mass": 0.999918
+        },
+        "score": {
+          "n": 298,
+          "accuracy": 0.731544,
+          "soft_nll": 0.928047,
+          "hard_nll": 0.696062,
+          "brier": 0.083397,
+          "ece": 0.087262,
+          "tvd": 0.183035,
+          "mean_label_mass": 0.99971
+        }
+      },
+      "by_skill": {
+        "assistant_judge": {
+          "n": 51,
+          "accuracy": 0.862745,
+          "soft_nll": 0.445632,
+          "hard_nll": 0.305136,
+          "brier": 0.043012,
+          "ece": 0.072115,
+          "tvd": 0.077401,
+          "mean_label_mass": 0.999846
+        },
+        "coding": {
+          "n": 74,
+          "accuracy": 0.905405,
+          "soft_nll": 0.446676,
+          "hard_nll": 0.282136,
+          "brier": 0.049567,
+          "ece": 0.098739,
+          "tvd": 0.10302,
+          "mean_label_mass": 0.99979
+        },
+        "computer_use": {
+          "n": 72,
+          "accuracy": 0.875,
+          "soft_nll": 0.603329,
+          "hard_nll": 0.394639,
+          "brier": 0.07206,
+          "ece": 0.095373,
+          "tvd": 0.11542,
+          "mean_label_mass": 0.999834
+        },
+        "documents": {
+          "n": 442,
+          "accuracy": 0.902715,
+          "soft_nll": 0.546444,
+          "hard_nll": 0.322543,
+          "brier": 0.052242,
+          "ece": 0.07909,
+          "tvd": 0.105035,
+          "mean_label_mass": 0.99979
+        },
+        "exam_mcqa": {
+          "n": 14,
+          "accuracy": 0.928571,
+          "soft_nll": 0.563375,
+          "hard_nll": 0.380944,
+          "brier": 0.125683,
+          "ece": 0.185121,
+          "tvd": 0.149665,
+          "mean_label_mass": 0.999613
+        },
+        "game_agent": {
+          "n": 15,
+          "accuracy": 0.933333,
+          "soft_nll": 0.453436,
+          "hard_nll": 0.323815,
+          "brier": 0.028846,
+          "ece": 0.159261,
+          "tvd": 0.097366,
+          "mean_label_mass": 0.999797
+        },
+        "general": {
+          "n": 129,
+          "accuracy": 0.914729,
+          "soft_nll": 0.58834,
+          "hard_nll": 0.349931,
+          "brier": 0.033297,
+          "ece": 0.110063,
+          "tvd": 0.091629,
+          "mean_label_mass": 0.999737
+        },
+        "grammar": {
+          "n": 28,
+          "accuracy": 0.714286,
+          "soft_nll": 0.779534,
+          "hard_nll": 0.631063,
+          "brier": 0.23597,
+          "ece": 0.167008,
+          "tvd": 0.245966,
+          "mean_label_mass": 0.999842
+        },
+        "instruction_following": {
+          "n": 61,
+          "accuracy": 0.967213,
+          "soft_nll": 0.335003,
+          "hard_nll": 0.182166,
+          "brier": 0.024324,
+          "ece": 0.108762,
+          "tvd": 0.070271,
+          "mean_label_mass": 0.999754
+        },
+        "messy_data": {
+          "n": 72,
+          "accuracy": 0.902778,
+          "soft_nll": 0.414698,
+          "hard_nll": 0.257422,
+          "brier": 0.047768,
+          "ece": 0.102552,
+          "tvd": 0.093467,
+          "mean_label_mass": 0.999857
+        },
+        "nli": {
+          "n": 75,
+          "accuracy": 0.92,
+          "soft_nll": 0.455188,
+          "hard_nll": 0.226516,
+          "brier": 0.066262,
+          "ece": 0.108735,
+          "tvd": 0.102563,
+          "mean_label_mass": 0.999845
+        },
+        "odd_inputs": {
+          "n": 26,
+          "accuracy": 0.961538,
+          "soft_nll": 0.593418,
+          "hard_nll": 0.304158,
+          "brier": 0.07042,
+          "ece": 0.16124,
+          "tvd": 0.123133,
+          "mean_label_mass": 0.999803
+        },
+        "pragmatics": {
+          "n": 7,
+          "accuracy": 0.857143,
+          "soft_nll": 0.772307,
+          "hard_nll": 0.375953,
+          "brier": 0.080721,
+          "ece": 0.148739,
+          "tvd": 0.146849,
+          "mean_label_mass": 0.999608
+        },
+        "problem_solving": {
+          "n": 17,
+          "accuracy": 1.0,
+          "soft_nll": 0.113021,
+          "hard_nll": 0.076855,
+          "brier": 0.018558,
+          "ece": 0.068353,
+          "tvd": 0.057868,
+          "mean_label_mass": 0.999899
+        },
+        "reading_qa": {
+          "n": 65,
+          "accuracy": 0.953846,
+          "soft_nll": 0.342395,
+          "hard_nll": 0.190702,
+          "brier": 0.019312,
+          "ece": 0.097617,
+          "tvd": 0.056501,
+          "mean_label_mass": 0.99989
+        },
+        "summarization": {
+          "n": 91,
+          "accuracy": 0.923077,
+          "soft_nll": 0.570398,
+          "hard_nll": 0.296755,
+          "brier": 0.064131,
+          "ece": 0.115616,
+          "tvd": 0.113364,
+          "mean_label_mass": 0.99983
+        },
+        "tool_calling": {
+          "n": 18,
+          "accuracy": 1.0,
+          "soft_nll": 0.27494,
+          "hard_nll": 0.114941,
+          "brier": 0.008163,
+          "ece": 0.101331,
+          "tvd": 0.043939,
+          "mean_label_mass": 0.999883
+        },
+        "translation": {
+          "n": 114,
+          "accuracy": 0.824561,
+          "soft_nll": 0.609417,
+          "hard_nll": 0.428789,
+          "brier": 0.101386,
+          "ece": 0.098035,
+          "tvd": 0.152351,
+          "mean_label_mass": 0.999744
+        }
+      }
+    },
+    "test_in": {
+      "n": 1349,
+      "accuracy": 0.896219,
+      "soft_nll": 0.545339,
+      "hard_nll": 0.330394,
+      "brier": 0.068744,
+      "ece": 0.070368,
+      "tvd": 0.112377,
+      "mean_label_mass": 0.999784,
+      "by_type": {
+        "choice": {
+          "n": 533,
+          "accuracy": 0.913696,
+          "soft_nll": 0.625013,
+          "hard_nll": 0.342814,
+          "brier": 0.074975,
+          "ece": 0.093935,
+          "tvd": 0.125879,
+          "mean_label_mass": 0.999676
+        },
+        "noul": {
+          "n": 538,
+          "accuracy": 0.951673,
+          "soft_nll": 0.293533,
+          "hard_nll": 0.153823,
+          "brier": 0.052054,
+          "ece": 0.037748,
+          "tvd": 0.062452,
+          "mean_label_mass": 0.99991
+        },
+        "score": {
+          "n": 278,
+          "accuracy": 0.755396,
+          "soft_nll": 0.879892,
+          "hard_nll": 0.648293,
+          "brier": 0.089097,
+          "ece": 0.111391,
+          "tvd": 0.183106,
+          "mean_label_mass": 0.999748
+        }
+      },
+      "by_skill": {
+        "assistant_judge": {
+          "n": 58,
+          "accuracy": 0.931034,
+          "soft_nll": 0.477802,
+          "hard_nll": 0.2608,
+          "brier": 0.057796,
+          "ece": 0.089196,
+          "tvd": 0.090909,
+          "mean_label_mass": 0.999871
+        },
+        "coding": {
+          "n": 69,
+          "accuracy": 0.985507,
+          "soft_nll": 0.286226,
+          "hard_nll": 0.128236,
+          "brier": 0.017907,
+          "ece": 0.088684,
+          "tvd": 0.05749,
+          "mean_label_mass": 0.999872
+        },
+        "computer_use": {
+          "n": 68,
+          "accuracy": 0.985294,
+          "soft_nll": 0.337131,
+          "hard_nll": 0.140106,
+          "brier": 0.020077,
+          "ece": 0.107939,
+          "tvd": 0.064693,
+          "mean_label_mass": 0.999786
+        },
+        "documents": {
+          "n": 437,
+          "accuracy": 0.901602,
+          "soft_nll": 0.570639,
+          "hard_nll": 0.321842,
+          "brier": 0.054599,
+          "ece": 0.0903,
+          "tvd": 0.102882,
+          "mean_label_mass": 0.999789
+        },
+        "exam_mcqa": {
+          "n": 17,
+          "accuracy": 0.882353,
+          "soft_nll": 0.676432,
+          "hard_nll": 0.347929,
+          "brier": 0.109963,
+          "ece": 0.105346,
+          "tvd": 0.155318,
+          "mean_label_mass": 0.999563
+        },
+        "game_agent": {
+          "n": 16,
+          "accuracy": 0.9375,
+          "soft_nll": 0.381261,
+          "hard_nll": 0.266764,
+          "brier": 0.03465,
+          "ece": 0.124144,
+          "tvd": 0.098719,
+          "mean_label_mass": 0.999867
+        },
+        "general": {
+          "n": 123,
+          "accuracy": 0.861789,
+          "soft_nll": 0.638856,
+          "hard_nll": 0.41707,
+          "brier": 0.057457,
+          "ece": 0.123778,
+          "tvd": 0.126124,
+          "mean_label_mass": 0.999622
+        },
+        "grammar": {
+          "n": 26,
+          "accuracy": 0.653846,
+          "soft_nll": 1.038928,
+          "hard_nll": 0.915893,
+          "brier": 0.37249,
+          "ece": 0.170898,
+          "tvd": 0.333087,
+          "mean_label_mass": 0.999833
+        },
+        "instruction_following": {
+          "n": 56,
+          "accuracy": 0.857143,
+          "soft_nll": 0.569189,
+          "hard_nll": 0.401776,
+          "brier": 0.120128,
+          "ece": 0.067729,
+          "tvd": 0.139924,
+          "mean_label_mass": 0.999837
+        },
+        "messy_data": {
+          "n": 63,
+          "accuracy": 0.857143,
+          "soft_nll": 0.500388,
+          "hard_nll": 0.413829,
+          "brier": 0.158912,
+          "ece": 0.096202,
+          "tvd": 0.171724,
+          "mean_label_mass": 0.999776
+        },
+        "nli": {
+          "n": 73,
+          "accuracy": 0.90411,
+          "soft_nll": 0.520531,
+          "hard_nll": 0.300276,
+          "brier": 0.061627,
+          "ece": 0.074105,
+          "tvd": 0.091569,
+          "mean_label_mass": 0.999871
+        },
+        "odd_inputs": {
+          "n": 33,
+          "accuracy": 0.878788,
+          "soft_nll": 0.544851,
+          "hard_nll": 0.354755,
+          "brier": 0.059245,
+          "ece": 0.140326,
+          "tvd": 0.113992,
+          "mean_label_mass": 0.999758
+        },
+        "pragmatics": {
+          "n": 12,
+          "accuracy": 0.75,
+          "soft_nll": 0.798933,
+          "hard_nll": 0.68232,
+          "brier": 0.176225,
+          "ece": 0.283417,
+          "tvd": 0.203578,
+          "mean_label_mass": 0.999773
+        },
+        "problem_solving": {
+          "n": 16,
+          "accuracy": 1.0,
+          "soft_nll": 0.215955,
+          "hard_nll": 0.096776,
+          "brier": 0.010972,
+          "ece": 0.089719,
+          "tvd": 0.054563,
+          "mean_label_mass": 0.999897
+        },
+        "reading_qa": {
+          "n": 65,
+          "accuracy": 0.938462,
+          "soft_nll": 0.369107,
+          "hard_nll": 0.184752,
+          "brier": 0.040297,
+          "ece": 0.093469,
+          "tvd": 0.079902,
+          "mean_label_mass": 0.999871
+        },
+        "summarization": {
+          "n": 100,
+          "accuracy": 0.9,
+          "soft_nll": 0.555349,
+          "hard_nll": 0.339979,
+          "brier": 0.074033,
+          "ece": 0.068134,
+          "tvd": 0.101988,
+          "mean_label_mass": 0.999799
+        },
+        "tool_calling": {
+          "n": 13,
+          "accuracy": 1.0,
+          "soft_nll": 0.24494,
+          "hard_nll": 0.127271,
+          "brier": 0.028223,
+          "ece": 0.107586,
+          "tvd": 0.069996,
+          "mean_label_mass": 0.999886
+        },
+        "translation": {
+          "n": 104,
+          "accuracy": 0.836538,
+          "soft_nll": 0.746,
+          "hard_nll": 0.448692,
+          "brier": 0.075718,
+          "ece": 0.139424,
+          "tvd": 0.152748,
+          "mean_label_mass": 0.999685
+        }
+      }
+    },
+    "kor_test": {
+      "n": 100,
+      "accuracy": 0.98,
+      "soft_nll": 0.248831,
+      "hard_nll": 0.118442,
+      "brier": 0.011094,
+      "ece": 0.088527,
+      "tvd": 0.048621,
+      "mean_label_mass": 0.999902,
+      "by_type": {
+        "choice": {
+          "n": 36,
+          "accuracy": 1.0,
+          "soft_nll": 0.210259,
+          "hard_nll": 0.08346,
+          "brier": 0.006434,
+          "ece": 0.077682,
+          "tvd": 0.041995,
+          "mean_label_mass": 0.999901
+        },
+        "noul": {
+          "n": 43,
+          "accuracy": 1.0,
+          "soft_nll": 0.120899,
+          "hard_nll": 0.042938,
+          "brier": 0.001511,
+          "ece": 0.041659,
+          "tvd": 0.018137,
+          "mean_label_mass": 0.999941
+        },
+        "score": {
+          "n": 21,
+          "accuracy": 0.904762,
+          "soft_nll": 0.576913,
+          "hard_nll": 0.333013,
+          "brier": 0.038704,
+          "ece": 0.203085,
+          "tvd": 0.122401,
+          "mean_label_mass": 0.999826
+        }
+      },
+      "by_skill": {
+        "assistant_judge": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.525233,
+          "hard_nll": 0.283779,
+          "brier": 0.014043,
+          "ece": 0.247067,
+          "tvd": 0.097067,
+          "mean_label_mass": 0.999762
+        },
+        "coding": {
+          "n": 7,
+          "accuracy": 1.0,
+          "soft_nll": 0.235524,
+          "hard_nll": 0.128391,
+          "brier": 0.02013,
+          "ece": 0.10572,
+          "tvd": 0.063213,
+          "mean_label_mass": 0.99991
+        },
+        "documents": {
+          "n": 5,
+          "accuracy": 1.0,
+          "soft_nll": 0.343968,
+          "hard_nll": 0.120684,
+          "brier": 0.005156,
+          "ece": 0.11192,
+          "tvd": 0.05294,
+          "mean_label_mass": 0.999863
+        },
+        "factuality_score": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.311187,
+          "hard_nll": 0.212722,
+          "brier": 0.036869,
+          "ece": 0.191428,
+          "tvd": 0.146428,
+          "mean_label_mass": 0.999898
+        },
+        "general": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.146736,
+          "hard_nll": 0.038672,
+          "brier": 0.000243,
+          "ece": 0.03793,
+          "tvd": 0.01293,
+          "mean_label_mass": 0.999928
+        },
+        "grammar": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.165339,
+          "hard_nll": 0.057277,
+          "brier": 0.00143,
+          "ece": 0.055556,
+          "tvd": 0.020556,
+          "mean_label_mass": 0.99992
+        },
+        "instruction_following": {
+          "n": 5,
+          "accuracy": 1.0,
+          "soft_nll": 0.206212,
+          "hard_nll": 0.098383,
+          "brier": 0.007372,
+          "ece": 0.091898,
+          "tvd": 0.049898,
+          "mean_label_mass": 0.999925
+        },
+        "messy_data": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.147837,
+          "hard_nll": 0.053644,
+          "brier": 0.002008,
+          "ece": 0.052138,
+          "tvd": 0.027667,
+          "mean_label_mass": 0.999922
+        },
+        "nli": {
+          "n": 9,
+          "accuracy": 1.0,
+          "soft_nll": 0.150408,
+          "hard_nll": 0.056747,
+          "brier": 0.002016,
+          "ece": 0.054621,
+          "tvd": 0.026734,
+          "mean_label_mass": 0.999934
+        },
+        "odd_inputs": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.612163,
+          "hard_nll": 0.460578,
+          "brier": 0.115312,
+          "ece": 0.369081,
+          "tvd": 0.249081,
+          "mean_label_mass": 0.999791
+        },
+        "policy_gate": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.132516,
+          "hard_nll": 0.080866,
+          "brier": 0.008687,
+          "ece": 0.077095,
+          "tvd": 0.057095,
+          "mean_label_mass": 0.99993
+        },
+        "pragmatics": {
+          "n": 8,
+          "accuracy": 1.0,
+          "soft_nll": 0.177999,
+          "hard_nll": 0.076667,
+          "brier": 0.006079,
+          "ece": 0.0719,
+          "tvd": 0.038233,
+          "mean_label_mass": 0.999906
+        },
+        "problem_solving": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.145114,
+          "hard_nll": 0.030095,
+          "brier": 0.000216,
+          "ece": 0.029564,
+          "tvd": 0.010576,
+          "mean_label_mass": 0.999928
+        },
+        "reading_qa": {
+          "n": 9,
+          "accuracy": 1.0,
+          "soft_nll": 0.13719,
+          "hard_nll": 0.046282,
+          "brier": 0.001345,
+          "ece": 0.044859,
+          "tvd": 0.019303,
+          "mean_label_mass": 0.999946
+        },
+        "risk_score": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.320688,
+          "hard_nll": 0.210712,
+          "brier": 0.036002,
+          "ece": 0.187675,
+          "tvd": 0.137675,
+          "mean_label_mass": 0.999768
+        },
+        "routing": {
+          "n": 10,
+          "accuracy": 1.0,
+          "soft_nll": 0.17748,
+          "hard_nll": 0.064872,
+          "brier": 0.002139,
+          "ece": 0.06239,
+          "tvd": 0.032537,
+          "mean_label_mass": 0.999917
+        },
+        "routing_score": {
+          "n": 2,
+          "accuracy": 0.5,
+          "soft_nll": 0.603227,
+          "hard_nll": 0.490207,
+          "brier": 0.016986,
+          "ece": 0.293827,
+          "tvd": 0.081858,
+          "mean_label_mass": 0.999885
+        },
+        "security": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.114368,
+          "hard_nll": 0.038191,
+          "brier": 0.000461,
+          "ece": 0.037342,
+          "tvd": 0.014842,
+          "mean_label_mass": 0.999934
+        },
+        "sentiment_score": {
+          "n": 5,
+          "accuracy": 1.0,
+          "soft_nll": 0.924004,
+          "hard_nll": 0.467697,
+          "brier": 0.019604,
+          "ece": 0.367559,
+          "tvd": 0.105913,
+          "mean_label_mass": 0.999785
+        },
+        "summarization": {
+          "n": 2,
+          "accuracy": 0.5,
+          "soft_nll": 0.618378,
+          "hard_nll": 0.488803,
+          "brier": 0.158198,
+          "ece": 0.259176,
+          "tvd": 0.225632,
+          "mean_label_mass": 0.999784
+        },
+        "tool_calling": {
+          "n": 8,
+          "accuracy": 1.0,
+          "soft_nll": 0.186939,
+          "hard_nll": 0.055487,
+          "brier": 0.001294,
+          "ece": 0.053713,
+          "tvd": 0.022412,
+          "mean_label_mass": 0.999925
+        },
+        "translation": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.178631,
+          "hard_nll": 0.054049,
+          "brier": 0.000856,
+          "ece": 0.052166,
+          "tvd": 0.019266,
+          "mean_label_mass": 0.99992
+        }
+      }
+    },
+    "simetri_test": {
+      "n": 36,
+      "accuracy": 1.0,
+      "soft_nll": 0.209575,
+      "hard_nll": 0.081658,
+      "brier": 0.006299,
+      "ece": 0.076177,
+      "tvd": 0.040382,
+      "mean_label_mass": 0.999908,
+      "by_type": {
+        "choice": {
+          "n": 36,
+          "accuracy": 1.0,
+          "soft_nll": 0.209575,
+          "hard_nll": 0.081658,
+          "brier": 0.006299,
+          "ece": 0.076177,
+          "tvd": 0.040382,
+          "mean_label_mass": 0.999908
+        }
+      },
+      "by_skill": {
+        "coding": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.12852,
+          "hard_nll": 0.044635,
+          "brier": 0.000809,
+          "ece": 0.043638,
+          "tvd": 0.023638,
+          "mean_label_mass": 0.999904
+        },
+        "documents": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.248194,
+          "hard_nll": 0.090095,
+          "brier": 0.002127,
+          "ece": 0.086117,
+          "tvd": 0.036117,
+          "mean_label_mass": 0.999903
+        },
+        "general": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.147258,
+          "hard_nll": 0.040379,
+          "brier": 0.000298,
+          "ece": 0.039564,
+          "tvd": 0.014564,
+          "mean_label_mass": 0.999927
+        },
+        "grammar": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.232222,
+          "hard_nll": 0.053398,
+          "brier": 6e-06,
+          "ece": 0.051998,
+          "tvd": 0.001998,
+          "mean_label_mass": 0.99994
+        },
+        "instruction_following": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.217186,
+          "hard_nll": 0.057311,
+          "brier": 0.00055,
+          "ece": 0.055699,
+          "tvd": 0.018856,
+          "mean_label_mass": 0.999938
+        },
+        "messy_data": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.213991,
+          "hard_nll": 0.043457,
+          "brier": 0.000133,
+          "ece": 0.042526,
+          "tvd": 0.010555,
+          "mean_label_mass": 0.99993
+        },
+        "nli": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.239019,
+          "hard_nll": 0.109934,
+          "brier": 0.00655,
+          "ece": 0.103352,
+          "tvd": 0.060019,
+          "mean_label_mass": 0.999895
+        },
+        "odd_inputs": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.582147,
+          "hard_nll": 0.406876,
+          "brier": 0.090273,
+          "ece": 0.334273,
+          "tvd": 0.214273,
+          "mean_label_mass": 0.999864
+        },
+        "pragmatics": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.279703,
+          "hard_nll": 0.154961,
+          "brier": 0.024691,
+          "ece": 0.139747,
+          "tvd": 0.096413,
+          "mean_label_mass": 0.999868
+        },
+        "problem_solving": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.171651,
+          "hard_nll": 0.028948,
+          "brier": 0.000183,
+          "ece": 0.028489,
+          "tvd": 0.011226,
+          "mean_label_mass": 0.99994
+        },
+        "reading_qa": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.185943,
+          "hard_nll": 0.070675,
+          "brier": 0.003214,
+          "ece": 0.067708,
+          "tvd": 0.037864,
+          "mean_label_mass": 0.999913
+        },
+        "routing": {
+          "n": 7,
+          "accuracy": 1.0,
+          "soft_nll": 0.19379,
+          "hard_nll": 0.073756,
+          "brier": 0.002393,
+          "ece": 0.070857,
+          "tvd": 0.038,
+          "mean_label_mass": 0.999891
+        },
+        "security": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.123432,
+          "hard_nll": 0.035796,
+          "brier": 0.000313,
+          "ece": 0.035163,
+          "tvd": 0.015163,
+          "mean_label_mass": 0.999945
+        },
+        "tool_calling": {
+          "n": 6,
+          "accuracy": 1.0,
+          "soft_nll": 0.197571,
+          "hard_nll": 0.061183,
+          "brier": 0.001291,
+          "ece": 0.059174,
+          "tvd": 0.024882,
+          "mean_label_mass": 0.999927
+        }
+      }
+    },
+    "symmetry": {
+      "pairs": 36,
+      "symmetry_choice_match": 1.0,
+      "symmetry_mean_l1": 0.022221,
+      "symmetry_max_l1": 0.12164
+    }
+  },
+  "calibrated_global": {
+    "val": {
+      "n": 1371,
+      "accuracy": 0.902261,
+      "soft_nll": 0.517257,
+      "hard_nll": 0.313157,
+      "brier": 0.057426,
+      "ece": 0.070437,
+      "tvd": 0.10573,
+      "mean_label_mass": 0.999799,
+      "by_type": {
+        "choice": {
+          "n": 545,
+          "accuracy": 0.926606,
+          "soft_nll": 0.564503,
+          "hard_nll": 0.299294,
+          "brier": 0.070819,
+          "ece": 0.085033,
+          "tvd": 0.118707,
+          "mean_label_mass": 0.999732
+        },
+        "noul": {
+          "n": 528,
+          "accuracy": 0.973485,
+          "soft_nll": 0.236424,
+          "hard_nll": 0.116027,
+          "brier": 0.028692,
+          "ece": 0.054319,
+          "tvd": 0.050119,
+          "mean_label_mass": 0.999918
+        },
+        "score": {
+          "n": 298,
+          "accuracy": 0.731544,
+          "soft_nll": 0.928436,
+          "hard_nll": 0.687787,
+          "brier": 0.083843,
+          "ece": 0.079442,
+          "tvd": 0.180529,
+          "mean_label_mass": 0.99971
+        }
+      },
+      "by_skill": {
+        "assistant_judge": {
+          "n": 51,
+          "accuracy": 0.862745,
+          "soft_nll": 0.44573,
+          "hard_nll": 0.304054,
+          "brier": 0.0431,
+          "ece": 0.067483,
+          "tvd": 0.077848,
+          "mean_label_mass": 0.999846
+        },
+        "coding": {
+          "n": 74,
+          "accuracy": 0.905405,
+          "soft_nll": 0.447015,
+          "hard_nll": 0.282381,
+          "brier": 0.049775,
+          "ece": 0.100195,
+          "tvd": 0.103701,
+          "mean_label_mass": 0.99979
+        },
+        "computer_use": {
+          "n": 72,
+          "accuracy": 0.875,
+          "soft_nll": 0.603961,
+          "hard_nll": 0.396559,
+          "brier": 0.072407,
+          "ece": 0.096137,
+          "tvd": 0.115142,
+          "mean_label_mass": 0.999834
+        },
+        "documents": {
+          "n": 442,
+          "accuracy": 0.902715,
+          "soft_nll": 0.546469,
+          "hard_nll": 0.321594,
+          "brier": 0.052313,
+          "ece": 0.079736,
+          "tvd": 0.104874,
+          "mean_label_mass": 0.99979
+        },
+        "exam_mcqa": {
+          "n": 14,
+          "accuracy": 0.928571,
+          "soft_nll": 0.562784,
+          "hard_nll": 0.380323,
+          "brier": 0.125106,
+          "ece": 0.184098,
+          "tvd": 0.148787,
+          "mean_label_mass": 0.999613
+        },
+        "game_agent": {
+          "n": 15,
+          "accuracy": 0.933333,
+          "soft_nll": 0.454233,
+          "hard_nll": 0.324756,
+          "brier": 0.029191,
+          "ece": 0.1609,
+          "tvd": 0.098241,
+          "mean_label_mass": 0.999797
+        },
+        "general": {
+          "n": 129,
+          "accuracy": 0.914729,
+          "soft_nll": 0.588374,
+          "hard_nll": 0.348582,
+          "brier": 0.033407,
+          "ece": 0.108515,
+          "tvd": 0.091208,
+          "mean_label_mass": 0.999737
+        },
+        "grammar": {
+          "n": 28,
+          "accuracy": 0.714286,
+          "soft_nll": 0.782843,
+          "hard_nll": 0.634779,
+          "brier": 0.237915,
+          "ece": 0.168561,
+          "tvd": 0.248571,
+          "mean_label_mass": 0.999842
+        },
+        "instruction_following": {
+          "n": 61,
+          "accuracy": 0.967213,
+          "soft_nll": 0.334538,
+          "hard_nll": 0.18146,
+          "brier": 0.024145,
+          "ece": 0.108765,
+          "tvd": 0.069639,
+          "mean_label_mass": 0.999754
+        },
+        "messy_data": {
+          "n": 72,
+          "accuracy": 0.902778,
+          "soft_nll": 0.415514,
+          "hard_nll": 0.259438,
+          "brier": 0.048054,
+          "ece": 0.104803,
+          "tvd": 0.094436,
+          "mean_label_mass": 0.999857
+        },
+        "nli": {
+          "n": 75,
+          "accuracy": 0.92,
+          "soft_nll": 0.454749,
+          "hard_nll": 0.226183,
+          "brier": 0.066135,
+          "ece": 0.10879,
+          "tvd": 0.102745,
+          "mean_label_mass": 0.999845
+        },
+        "odd_inputs": {
+          "n": 26,
+          "accuracy": 0.961538,
+          "soft_nll": 0.591791,
+          "hard_nll": 0.302349,
+          "brier": 0.069532,
+          "ece": 0.162113,
+          "tvd": 0.122444,
+          "mean_label_mass": 0.999803
+        },
+        "pragmatics": {
+          "n": 7,
+          "accuracy": 0.857143,
+          "soft_nll": 0.773856,
+          "hard_nll": 0.382288,
+          "brier": 0.08174,
+          "ece": 0.153085,
+          "tvd": 0.146774,
+          "mean_label_mass": 0.999608
+        },
+        "problem_solving": {
+          "n": 17,
+          "accuracy": 1.0,
+          "soft_nll": 0.113927,
+          "hard_nll": 0.078817,
+          "brier": 0.018496,
+          "ece": 0.070373,
+          "tvd": 0.059512,
+          "mean_label_mass": 0.999899
+        },
+        "reading_qa": {
+          "n": 65,
+          "accuracy": 0.953846,
+          "soft_nll": 0.343896,
+          "hard_nll": 0.194048,
+          "brier": 0.019787,
+          "ece": 0.098805,
+          "tvd": 0.056986,
+          "mean_label_mass": 0.99989
+        },
+        "summarization": {
+          "n": 91,
+          "accuracy": 0.923077,
+          "soft_nll": 0.569762,
+          "hard_nll": 0.295846,
+          "brier": 0.06359,
+          "ece": 0.116043,
+          "tvd": 0.114107,
+          "mean_label_mass": 0.99983
+        },
+        "tool_calling": {
+          "n": 18,
+          "accuracy": 1.0,
+          "soft_nll": 0.274684,
+          "hard_nll": 0.116725,
+          "brier": 0.007747,
+          "ece": 0.103524,
+          "tvd": 0.044057,
+          "mean_label_mass": 0.999883
+        },
+        "translation": {
+          "n": 114,
+          "accuracy": 0.824561,
+          "soft_nll": 0.609609,
+          "hard_nll": 0.430489,
+          "brier": 0.10135,
+          "ece": 0.101136,
+          "tvd": 0.153755,
+          "mean_label_mass": 0.999744
+        }
+      }
+    },
+    "test_in": {
+      "n": 1349,
+      "accuracy": 0.896219,
+      "soft_nll": 0.544691,
+      "hard_nll": 0.330025,
+      "brier": 0.068556,
+      "ece": 0.07228,
+      "tvd": 0.112143,
+      "mean_label_mass": 0.999784,
+      "by_type": {
+        "choice": {
+          "n": 533,
+          "accuracy": 0.913696,
+          "soft_nll": 0.625013,
+          "hard_nll": 0.342814,
+          "brier": 0.074975,
+          "ece": 0.093935,
+          "tvd": 0.125879,
+          "mean_label_mass": 0.999676
+        },
+        "noul": {
+          "n": 538,
+          "accuracy": 0.951673,
+          "soft_nll": 0.291912,
+          "hard_nll": 0.157371,
+          "brier": 0.051452,
+          "ece": 0.041107,
+          "tvd": 0.063329,
+          "mean_label_mass": 0.99991
+        },
+        "score": {
+          "n": 278,
+          "accuracy": 0.755396,
+          "soft_nll": 0.87988,
+          "hard_nll": 0.639632,
+          "brier": 0.089351,
+          "ece": 0.109994,
+          "tvd": 0.180277,
+          "mean_label_mass": 0.999748
+        }
+      },
+      "by_skill": {
+        "assistant_judge": {
+          "n": 58,
+          "accuracy": 0.931034,
+          "soft_nll": 0.476215,
+          "hard_nll": 0.261766,
+          "brier": 0.057085,
+          "ece": 0.092656,
+          "tvd": 0.090148,
+          "mean_label_mass": 0.999871
+        },
+        "coding": {
+          "n": 69,
+          "accuracy": 0.985507,
+          "soft_nll": 0.286445,
+          "hard_nll": 0.128429,
+          "brier": 0.018018,
+          "ece": 0.089215,
+          "tvd": 0.057665,
+          "mean_label_mass": 0.999872
+        },
+        "computer_use": {
+          "n": 68,
+          "accuracy": 0.985294,
+          "soft_nll": 0.336067,
+          "hard_nll": 0.139523,
+          "brier": 0.019649,
+          "ece": 0.108266,
+          "tvd": 0.063482,
+          "mean_label_mass": 0.999786
+        },
+        "documents": {
+          "n": 437,
+          "accuracy": 0.901602,
+          "soft_nll": 0.569824,
+          "hard_nll": 0.320746,
+          "brier": 0.054393,
+          "ece": 0.089965,
+          "tvd": 0.102446,
+          "mean_label_mass": 0.999789
+        },
+        "exam_mcqa": {
+          "n": 17,
+          "accuracy": 0.882353,
+          "soft_nll": 0.673289,
+          "hard_nll": 0.344299,
+          "brier": 0.108308,
+          "ece": 0.104729,
+          "tvd": 0.153316,
+          "mean_label_mass": 0.999563
+        },
+        "game_agent": {
+          "n": 16,
+          "accuracy": 0.9375,
+          "soft_nll": 0.381991,
+          "hard_nll": 0.269856,
+          "brier": 0.034551,
+          "ece": 0.126585,
+          "tvd": 0.100249,
+          "mean_label_mass": 0.999867
+        },
+        "general": {
+          "n": 123,
+          "accuracy": 0.861789,
+          "soft_nll": 0.639709,
+          "hard_nll": 0.417086,
+          "brier": 0.057903,
+          "ece": 0.120999,
+          "tvd": 0.126134,
+          "mean_label_mass": 0.999622
+        },
+        "grammar": {
+          "n": 26,
+          "accuracy": 0.653846,
+          "soft_nll": 1.035738,
+          "hard_nll": 0.913108,
+          "brier": 0.370698,
+          "ece": 0.191897,
+          "tvd": 0.332081,
+          "mean_label_mass": 0.999833
+        },
+        "instruction_following": {
+          "n": 56,
+          "accuracy": 0.857143,
+          "soft_nll": 0.566525,
+          "hard_nll": 0.400198,
+          "brier": 0.119662,
+          "ece": 0.072693,
+          "tvd": 0.139725,
+          "mean_label_mass": 0.999837
+        },
+        "messy_data": {
+          "n": 63,
+          "accuracy": 0.857143,
+          "soft_nll": 0.4985,
+          "hard_nll": 0.411766,
+          "brier": 0.157461,
+          "ece": 0.093146,
+          "tvd": 0.171926,
+          "mean_label_mass": 0.999776
+        },
+        "nli": {
+          "n": 73,
+          "accuracy": 0.90411,
+          "soft_nll": 0.520275,
+          "hard_nll": 0.299559,
+          "brier": 0.061838,
+          "ece": 0.074958,
+          "tvd": 0.090694,
+          "mean_label_mass": 0.999871
+        },
+        "odd_inputs": {
+          "n": 33,
+          "accuracy": 0.878788,
+          "soft_nll": 0.544933,
+          "hard_nll": 0.356971,
+          "brier": 0.059331,
+          "ece": 0.149532,
+          "tvd": 0.114505,
+          "mean_label_mass": 0.999758
+        },
+        "pragmatics": {
+          "n": 12,
+          "accuracy": 0.75,
+          "soft_nll": 0.799576,
+          "hard_nll": 0.68717,
+          "brier": 0.176717,
+          "ece": 0.252769,
+          "tvd": 0.20582,
+          "mean_label_mass": 0.999773
+        },
+        "problem_solving": {
+          "n": 16,
+          "accuracy": 1.0,
+          "soft_nll": 0.217418,
+          "hard_nll": 0.099122,
+          "brier": 0.01148,
+          "ece": 0.092,
+          "tvd": 0.056255,
+          "mean_label_mass": 0.999897
+        },
+        "reading_qa": {
+          "n": 65,
+          "accuracy": 0.938462,
+          "soft_nll": 0.369166,
+          "hard_nll": 0.185083,
+          "brier": 0.040484,
+          "ece": 0.093604,
+          "tvd": 0.079555,
+          "mean_label_mass": 0.999871
+        },
+        "summarization": {
+          "n": 100,
+          "accuracy": 0.9,
+          "soft_nll": 0.554597,
+          "hard_nll": 0.339695,
+          "brier": 0.073738,
+          "ece": 0.065996,
+          "tvd": 0.102563,
+          "mean_label_mass": 0.999799
+        },
+        "tool_calling": {
+          "n": 13,
+          "accuracy": 1.0,
+          "soft_nll": 0.244787,
+          "hard_nll": 0.127727,
+          "brier": 0.028094,
+          "ece": 0.108109,
+          "tvd": 0.069846,
+          "mean_label_mass": 0.999886
+        },
+        "translation": {
+          "n": 104,
+          "accuracy": 0.836538,
+          "soft_nll": 0.745776,
+          "hard_nll": 0.449997,
+          "brier": 0.075961,
+          "ece": 0.134406,
+          "tvd": 0.152584,
+          "mean_label_mass": 0.999685
+        }
+      }
+    },
+    "kor_test": {
+      "n": 100,
+      "accuracy": 0.98,
+      "soft_nll": 0.248888,
+      "hard_nll": 0.117825,
+      "brier": 0.010959,
+      "ece": 0.088468,
+      "tvd": 0.049378,
+      "mean_label_mass": 0.999902,
+      "by_type": {
+        "choice": {
+          "n": 36,
+          "accuracy": 1.0,
+          "soft_nll": 0.210259,
+          "hard_nll": 0.08346,
+          "brier": 0.006434,
+          "ece": 0.077682,
+          "tvd": 0.041995,
+          "mean_label_mass": 0.999901
+        },
+        "noul": {
+          "n": 43,
+          "accuracy": 1.0,
+          "soft_nll": 0.12287,
+          "hard_nll": 0.047794,
+          "brier": 0.00195,
+          "ece": 0.046265,
+          "tvd": 0.022057,
+          "mean_label_mass": 0.999941
+        },
+        "score": {
+          "n": 21,
+          "accuracy": 0.904762,
+          "soft_nll": 0.573144,
+          "hard_nll": 0.320135,
+          "brier": 0.037161,
+          "ece": 0.193372,
+          "tvd": 0.117976,
+          "mean_label_mass": 0.999826
+        }
+      },
+      "by_skill": {
+        "assistant_judge": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.518439,
+          "hard_nll": 0.267968,
+          "brier": 0.010866,
+          "ece": 0.235068,
+          "tvd": 0.085068,
+          "mean_label_mass": 0.999762
+        },
+        "coding": {
+          "n": 7,
+          "accuracy": 1.0,
+          "soft_nll": 0.234819,
+          "hard_nll": 0.126205,
+          "brier": 0.019433,
+          "ece": 0.104378,
+          "tvd": 0.062583,
+          "mean_label_mass": 0.99991
+        },
+        "documents": {
+          "n": 5,
+          "accuracy": 1.0,
+          "soft_nll": 0.34386,
+          "hard_nll": 0.115534,
+          "brier": 0.004991,
+          "ece": 0.107731,
+          "tvd": 0.053152,
+          "mean_label_mass": 0.999863
+        },
+        "factuality_score": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.300501,
+          "hard_nll": 0.198359,
+          "brier": 0.031879,
+          "ece": 0.17972,
+          "tvd": 0.13472,
+          "mean_label_mass": 0.999898
+        },
+        "general": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.146736,
+          "hard_nll": 0.038672,
+          "brier": 0.000243,
+          "ece": 0.03793,
+          "tvd": 0.01293,
+          "mean_label_mass": 0.999928
+        },
+        "grammar": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.167499,
+          "hard_nll": 0.061804,
+          "brier": 0.001957,
+          "ece": 0.059803,
+          "tvd": 0.024803,
+          "mean_label_mass": 0.99992
+        },
+        "instruction_following": {
+          "n": 5,
+          "accuracy": 1.0,
+          "soft_nll": 0.206993,
+          "hard_nll": 0.099699,
+          "brier": 0.007756,
+          "ece": 0.093144,
+          "tvd": 0.051144,
+          "mean_label_mass": 0.999925
+        },
+        "messy_data": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.150391,
+          "hard_nll": 0.057624,
+          "brier": 0.002608,
+          "ece": 0.055878,
+          "tvd": 0.031406,
+          "mean_label_mass": 0.999922
+        },
+        "nli": {
+          "n": 9,
+          "accuracy": 1.0,
+          "soft_nll": 0.151522,
+          "hard_nll": 0.059676,
+          "brier": 0.002183,
+          "ece": 0.057444,
+          "tvd": 0.028997,
+          "mean_label_mass": 0.999934
+        },
+        "odd_inputs": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.612163,
+          "hard_nll": 0.460578,
+          "brier": 0.115312,
+          "ece": 0.369081,
+          "tvd": 0.249081,
+          "mean_label_mass": 0.999791
+        },
+        "policy_gate": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.137663,
+          "hard_nll": 0.087924,
+          "brier": 0.010423,
+          "ece": 0.083527,
+          "tvd": 0.063527,
+          "mean_label_mass": 0.99993
+        },
+        "pragmatics": {
+          "n": 8,
+          "accuracy": 1.0,
+          "soft_nll": 0.178986,
+          "hard_nll": 0.079656,
+          "brier": 0.006236,
+          "ece": 0.074755,
+          "tvd": 0.041005,
+          "mean_label_mass": 0.999906
+        },
+        "problem_solving": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.145443,
+          "hard_nll": 0.03205,
+          "brier": 0.000291,
+          "ece": 0.031447,
+          "tvd": 0.011223,
+          "mean_label_mass": 0.999928
+        },
+        "reading_qa": {
+          "n": 9,
+          "accuracy": 1.0,
+          "soft_nll": 0.13811,
+          "hard_nll": 0.049159,
+          "brier": 0.001468,
+          "ece": 0.047636,
+          "tvd": 0.022081,
+          "mean_label_mass": 0.999946
+        },
+        "risk_score": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.310386,
+          "hard_nll": 0.196302,
+          "brier": 0.031413,
+          "ece": 0.176,
+          "tvd": 0.126,
+          "mean_label_mass": 0.999768
+        },
+        "routing": {
+          "n": 10,
+          "accuracy": 1.0,
+          "soft_nll": 0.177669,
+          "hard_nll": 0.066171,
+          "brier": 0.002158,
+          "ece": 0.063642,
+          "tvd": 0.032847,
+          "mean_label_mass": 0.999917
+        },
+        "routing_score": {
+          "n": 2,
+          "accuracy": 0.5,
+          "soft_nll": 0.601791,
+          "hard_nll": 0.484549,
+          "brier": 0.017218,
+          "ece": 0.292502,
+          "tvd": 0.077783,
+          "mean_label_mass": 0.999885
+        },
+        "security": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.115783,
+          "hard_nll": 0.041619,
+          "brier": 0.000697,
+          "ece": 0.040614,
+          "tvd": 0.018114,
+          "mean_label_mass": 0.999934
+        },
+        "sentiment_score": {
+          "n": 5,
+          "accuracy": 1.0,
+          "soft_nll": 0.924655,
+          "hard_nll": 0.451305,
+          "brier": 0.0201,
+          "ece": 0.356711,
+          "tvd": 0.106212,
+          "mean_label_mass": 0.999785
+        },
+        "summarization": {
+          "n": 2,
+          "accuracy": 0.5,
+          "soft_nll": 0.616563,
+          "hard_nll": 0.482149,
+          "brier": 0.158183,
+          "ece": 0.257602,
+          "tvd": 0.227869,
+          "mean_label_mass": 0.999784
+        },
+        "tool_calling": {
+          "n": 8,
+          "accuracy": 1.0,
+          "soft_nll": 0.187133,
+          "hard_nll": 0.056717,
+          "brier": 0.001325,
+          "ece": 0.054892,
+          "tvd": 0.022412,
+          "mean_label_mass": 0.999925
+        },
+        "translation": {
+          "n": 4,
+          "accuracy": 1.0,
+          "soft_nll": 0.180203,
+          "hard_nll": 0.054672,
+          "brier": 0.001191,
+          "ece": 0.052916,
+          "tvd": 0.02376,
+          "mean_label_mass": 0.99992
+        }
+      }
+    },
+    "simetri_test": {
+      "n": 36,
+      "accuracy": 1.0,
+      "soft_nll": 0.209575,
+      "hard_nll": 0.081658,
+      "brier": 0.006299,
+      "ece": 0.076177,
+      "tvd": 0.040382,
+      "mean_label_mass": 0.999908,
+      "by_type": {
+        "choice": {
+          "n": 36,
+          "accuracy": 1.0,
+          "soft_nll": 0.209575,
+          "hard_nll": 0.081658,
+          "brier": 0.006299,
+          "ece": 0.076177,
+          "tvd": 0.040382,
+          "mean_label_mass": 0.999908
+        }
+      },
+      "by_skill": {
+        "coding": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.12852,
+          "hard_nll": 0.044635,
+          "brier": 0.000809,
+          "ece": 0.043638,
+          "tvd": 0.023638,
+          "mean_label_mass": 0.999904
+        },
+        "documents": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.248194,
+          "hard_nll": 0.090095,
+          "brier": 0.002127,
+          "ece": 0.086117,
+          "tvd": 0.036117,
+          "mean_label_mass": 0.999903
+        },
+        "general": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.147258,
+          "hard_nll": 0.040379,
+          "brier": 0.000298,
+          "ece": 0.039564,
+          "tvd": 0.014564,
+          "mean_label_mass": 0.999927
+        },
+        "grammar": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.232222,
+          "hard_nll": 0.053398,
+          "brier": 6e-06,
+          "ece": 0.051998,
+          "tvd": 0.001998,
+          "mean_label_mass": 0.99994
+        },
+        "instruction_following": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.217186,
+          "hard_nll": 0.057311,
+          "brier": 0.00055,
+          "ece": 0.055699,
+          "tvd": 0.018856,
+          "mean_label_mass": 0.999938
+        },
+        "messy_data": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.213991,
+          "hard_nll": 0.043457,
+          "brier": 0.000133,
+          "ece": 0.042526,
+          "tvd": 0.010555,
+          "mean_label_mass": 0.99993
+        },
+        "nli": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.239019,
+          "hard_nll": 0.109934,
+          "brier": 0.00655,
+          "ece": 0.103352,
+          "tvd": 0.060019,
+          "mean_label_mass": 0.999895
+        },
+        "odd_inputs": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.582147,
+          "hard_nll": 0.406876,
+          "brier": 0.090273,
+          "ece": 0.334273,
+          "tvd": 0.214273,
+          "mean_label_mass": 0.999864
+        },
+        "pragmatics": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.279703,
+          "hard_nll": 0.154961,
+          "brier": 0.024691,
+          "ece": 0.139747,
+          "tvd": 0.096413,
+          "mean_label_mass": 0.999868
+        },
+        "problem_solving": {
+          "n": 2,
+          "accuracy": 1.0,
+          "soft_nll": 0.171651,
+          "hard_nll": 0.028948,
+          "brier": 0.000183,
+          "ece": 0.028489,
+          "tvd": 0.011226,
+          "mean_label_mass": 0.99994
+        },
+        "reading_qa": {
+          "n": 3,
+          "accuracy": 1.0,
+          "soft_nll": 0.185943,
+          "hard_nll": 0.070675,
+          "brier": 0.003214,
+          "ece": 0.067708,
+          "tvd": 0.037864,
+          "mean_label_mass": 0.999913
+        },
+        "routing": {
+          "n": 7,
+          "accuracy": 1.0,
+          "soft_nll": 0.19379,
+          "hard_nll": 0.073756,
+          "brier": 0.002393,
+          "ece": 0.070857,
+          "tvd": 0.038,
+          "mean_label_mass": 0.999891
+        },
+        "security": {
+          "n": 1,
+          "accuracy": 1.0,
+          "soft_nll": 0.123432,
+          "hard_nll": 0.035796,
+          "brier": 0.000313,
+          "ece": 0.035163,
+          "tvd": 0.015163,
+          "mean_label_mass": 0.999945
+        },
+        "tool_calling": {
+          "n": 6,
+          "accuracy": 1.0,
+          "soft_nll": 0.197571,
+          "hard_nll": 0.061183,
+          "brier": 0.001291,
+          "ece": 0.059174,
+          "tvd": 0.024882,
+          "mean_label_mass": 0.999927
+        }
+      }
+    },
+    "symmetry": {
+      "pairs": 36,
+      "symmetry_choice_match": 1.0,
+      "symmetry_mean_l1": 0.022221,
+      "symmetry_max_l1": 0.12164
+    }
+  }
+}

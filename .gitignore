@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 data/raw/
 data/processed/
+data/processed_pro/*.jsonl
 runs/
 checkpoints/
 models/

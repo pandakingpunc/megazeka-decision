@@ -15,7 +15,15 @@
     - `kor_test` (100 sıfır-sızıntı özgün Türkçe soru): Doğruluk **%82,00 → %86,00 (+4,00 puan)** (`noul` **%83,72 → %93,02**, `grammar` **0/4 → 3/4**) · Soft NLL `0,7814 → 0,4688` · Brier `0,2350 → 0,1464` · ECE `0,0816 → 0,0483`
     - `simetri_test` (36 ters şık): Doğruluk **%88,89 → %91,67** · Seçim tutarlılığı **%94,44 → %97,22 (35/36)** · En kötü L1 sapması `1,4671 → 0,2512` (`0,2037` cal)
     - **Yerel GGUF canlı doğrulaması (`reports/gguf_verify.json`, RTX 4060 CUDA, 136 soru):** `F16` ve `Q8_0` `kor_test` **%87,00** / `simetri` **%91,67** / simetri tutarlılığı **%97,22 (35/36)**; `Q4_K_M` (1,29 GB) `kor_test` **%85,00** / `simetri` **%91,67** (**11,63 sn**).
-- **Megazeka-Decision Pro** *(sonraki aşama)*: Daha büyük Apache 2.0 karar tabanı (`4B–12B+`) ile yüksek doğruluklu Türkçe karar modeli.
+- **Megazeka-Decision Pro v1** *(yerelde tamamlandı & canlı RTX 4060 doğrulandı — 2026-12-26; yayın onayı bekliyor)*:
+  - **Taban model:** [`t-tech/T-Decision-1-4B`](https://huggingface.co/t-tech/T-Decision-1-4B) (`Qwen3_5ForConditionalGeneration`, 5,17B = 4,84B bağsız `lm_head` + 0,33B dondurulmuş görüntü kodlayıcı, `is_causal=False`, Apache 2.0, Decision Index 0.4.1 Full `58,00`).
+  - **Eğitim:** Colab Pro L4 (`bf16`, 2 epoch, `14.662` satır = Flash verisi + `240` özgün zayıf-alan takviyesi), LoRA (`r=32`, `alpha=64`, %0,91 eğitilebilir parametre), tam-sözlük Soft CE + `0,5 × Brier`, `ozgun_weight=2,5`, `Q8_0` (5,16 GB) / `Q4_K_M` (3,10 GB) / `mmproj-BF16` (0,68 GB) GGUF + native `llama.cpp` `/v1/systemone` metadata.
+  - **Sonuç özeti (Ham `T=1,0` — ayrıntılar: [`docs/SONUC_RAPORU_PRO_V1.md`](docs/SONUC_RAPORU_PRO_V1.md)):**
+    - `test_in` (1.349 soru): Doğruluk **%85,99 → %89,62 (+3,63 puan; Flash v1'e göre +6,74 puan)** · Soft NLL `0,7063 → 0,5467` · Brier `0,1094 → 0,0694` · `mean_label_mass` `%1,71 → %99,98`
+    - `val` (1.371 soru): Doğruluk **%84,76 → %90,23 (+5,47 puan)** · Brier `0,1124 → 0,0580`
+    - `kor_test` (100 sıfır-sızıntı özgün Türkçe soru): Doğruluk **%95,00 → %98,00 (98/100; Flash v1'e göre +12,00 puan)** (`choice` **36/36**, `noul` **43/43**, `score` **19/21**) · Soft NLL `0,3174 → 0,2450` · **Brier `0,0354 → 0,0098` (Flash v1'e göre 14,9× düşüş)**
+    - `simetri_test` (36 ters şık): Doğruluk **%100,00 (36/36)** · Seçim tutarlılığı **%100,00 (36/36)** · `symmetry_mean_l1 = 0,0204`
+    - **Yerel GGUF canlı doğrulaması (`reports/gguf_verify_pro.json`, RTX 4060 CUDA, native `POST /v1/systemone`, 136 soru):** **`Q8_0`** (5,16 GB) `kor_test` **%98,00** (Brier **0,0095**), `simetri` **%100,00**, `sym_max_l1 = 0,0912`, **7,54 sn (55,4 ms/soru)**; **`Q4_K_M` + `mmproj-BF16`** (3,10 + 0,68 GB) `kor_test` **%99,00 (99/100)**, `simetri` **%100,00**, **7,42 sn (54,6 ms/soru)** (`input_modalities: ["text","image","video"]`, `output_modalities: ["decisions"]`).
 
 ## Veri ve Lisans Denetimi Özeti
 Ayrıntılı tablo ve SHA-256 doğrulamaları: [`docs/VERI_DENETIMI.md`](docs/VERI_DENETIMI.md).

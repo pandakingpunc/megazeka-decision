@@ -1,0 +1,28 @@
+{%- macro compact(value) -%}
+{{- value | tojson(ensure_ascii=false, sort_keys=true, separators=[',', ':']) -}}
+{%- endmacro -%}
+{{- '<|im_start|>user\n' -}}
+{%- for image in images -%}{{ image }}{%- endfor -%}
+{{- 'Decide using the state below. Return only the label of the best option.\nState:\n' -}}
+{{- compact(state) -}}
+{{- '\nQuestion:\n' -}}
+{%- if instructions is string -%}{{ instructions }}
+{%- elif instructions -%}{{ compact(instructions) }}
+{%- endif -%}
+{{- '\nOptions:\n' -}}
+{%- for option in options -%}
+    {{- option.label + ': ' -}}
+    {%- if option.description is none or option.description == '' -%}
+        {%- if type == 'noul' and option.description is none -%}
+            {{- 'True' if option.key == 'true' else 'False' -}}
+        {%- else -%}
+            {{- option.key -}}
+        {%- endif -%}
+    {%- elif option.description is string -%}
+        {{- option.description -}}
+    {%- else -%}
+        {{- compact(option.description) -}}
+    {%- endif -%}
+    {%- if not loop.last -%}{{ '\n' }}{%- endif -%}
+{%- endfor -%}
+{{- '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' -}}
