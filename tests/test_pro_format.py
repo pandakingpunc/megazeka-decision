@@ -110,15 +110,20 @@ def test_tdecision_soft_loss_nan_safe_and_grad():
 
 
 def test_all_pro_datasets_parse_cleanly():
-    files = [
-        ROOT / "data/processed_pro/train_pro_all_clean.jsonl",
-        ROOT / "data/processed_pro/val.jsonl",
-        ROOT / "data/processed_pro/test_in.jsonl",
+    required_files = [
+        ROOT / "data/ozgun/ozgun_pro_train.jsonl",
         ROOT / "eval/kor_test.jsonl",
         ROOT / "eval/simetri_test.jsonl",
     ]
-    for path in files:
+    optional_files = [
+        ROOT / "data/processed_pro/train_pro_all_clean.jsonl",
+        ROOT / "data/processed_pro/val.jsonl",
+        ROOT / "data/processed_pro/test_in.jsonl",
+    ]
+    for path in required_files:
         assert path.exists(), f"Eksik veri dosyası: {path}"
+    files = required_files + [p for p in optional_files if p.exists()]
+    for path in files:
         n = 0
         with path.open("r", encoding="utf-8") as f:
             for line in f:
@@ -131,3 +136,16 @@ def test_all_pro_datasets_parse_cleanly():
                 assert isinstance(compact_json(rec["state"]), str)
                 n += 1
         assert n > 0
+
+
+def test_karar_pro_config_fallback(tmp_path):
+    from src.megazeka_decision.karar_pro import load_pro_config
+
+    cfg = load_pro_config(tmp_path)
+    assert cfg["temperature"] == 1.0
+    (tmp_path / "pro_config.json").write_text(
+        json.dumps({"temperature": 1.05551, "temperature_by_type": {"choice": 1.05551}}),
+        encoding="utf-8",
+    )
+    loaded = load_pro_config(tmp_path)
+    assert loaded["temperature"] == 1.05551

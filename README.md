@@ -15,7 +15,10 @@
     - `kor_test` (100 sıfır-sızıntı özgün Türkçe soru): Doğruluk **%82,00 → %86,00 (+4,00 puan)** (`noul` **%83,72 → %93,02**, `grammar` **0/4 → 3/4**) · Soft NLL `0,7814 → 0,4688` · Brier `0,2350 → 0,1464` · ECE `0,0816 → 0,0483`
     - `simetri_test` (36 ters şık): Doğruluk **%88,89 → %91,67** · Seçim tutarlılığı **%94,44 → %97,22 (35/36)** · En kötü L1 sapması `1,4671 → 0,2512` (`0,2037` cal)
     - **Yerel GGUF canlı doğrulaması (`reports/gguf_verify.json`, RTX 4060 CUDA, 136 soru):** `F16` ve `Q8_0` `kor_test` **%87,00** / `simetri` **%91,67** / simetri tutarlılığı **%97,22 (35/36)**; `Q4_K_M` (1,29 GB) `kor_test` **%85,00** / `simetri` **%91,67** (**11,63 sn**).
-- **Megazeka-Decision Pro v1** *(yerelde tamamlandı & canlı RTX 4060 doğrulandı — 2026-12-26; yayın onayı bekliyor)*:
+- **Megazeka-Decision Pro v1** *(yayında — 2026-12-26)*:
+  - **Hugging Face LoRA (`CC BY-NC-SA 4.0`):** [`pandakingpunc/megazeka-decision-pro`](https://huggingface.co/pandakingpunc/megazeka-decision-pro)
+  - **Hugging Face GGUF + `mmproj` (`Q8_0` / `Q4_K_M` / `mmproj-BF16`, native `/v1/systemone`, `CC BY-NC-SA 4.0`):** [`pandakingpunc/megazeka-decision-pro-GGUF`](https://huggingface.co/pandakingpunc/megazeka-decision-pro-GGUF)
+  - **Hugging Face Özgün Veri & Kör Test (v2.0 — 529 satır, `CC BY-NC-SA 4.0`):** [`pandakingpunc/megazeka-decision-tr`](https://huggingface.co/datasets/pandakingpunc/megazeka-decision-tr)
   - **Taban model:** [`t-tech/T-Decision-1-4B`](https://huggingface.co/t-tech/T-Decision-1-4B) (`Qwen3_5ForConditionalGeneration`, 5,17B = 4,84B bağsız `lm_head` + 0,33B dondurulmuş görüntü kodlayıcı, `is_causal=False`, Apache 2.0, Decision Index 0.4.1 Full `58,00`).
   - **Eğitim:** Colab Pro L4 (`bf16`, 2 epoch, `14.662` satır = Flash verisi + `240` özgün zayıf-alan takviyesi), LoRA (`r=32`, `alpha=64`, %0,91 eğitilebilir parametre), tam-sözlük Soft CE + `0,5 × Brier`, `ozgun_weight=2,5`, `Q8_0` (5,16 GB) / `Q4_K_M` (3,10 GB) / `mmproj-BF16` (0,68 GB) GGUF + native `llama.cpp` `/v1/systemone` metadata.
   - **Sonuç özeti (Ham `T=1,0` — ayrıntılar: [`docs/SONUC_RAPORU_PRO_V1.md`](docs/SONUC_RAPORU_PRO_V1.md)):**
@@ -54,7 +57,7 @@ uv run --with pytest python -m pytest -v
 - `training/`: `Mapika/decider-2b` uyumlu paketleme ve soft-label kayıp (`format_decider.py`), L4 `bf16` LoRA eğitimi (`egit_flash.py`), kalibrasyon + simetri ölçümü (`degerlendir.py`), GGUF dönüştürme ve parity kontrolü (`export_gguf.py`)
 - `colab/`: `google-colab-cli` uçtan uca L4 orkestrasyonu (`calistir_l4.ps1`), tarayıcı yedek defteri (`notebook_olustur.py`, `megazeka_decision_flash_l4.ipynb`) ve Triton hızlandırmalı Aşama 2–4 koşu betiği (`hizli_asama234.py`)
 - `reports/`: Taban (`baz_decider2b.json`), Flash v1 (`flash_v1.json`) ve yerel RTX 4060 GGUF canlı doğrulama (`gguf_verify.json`) raporları
-- `src/megazeka_decision/`: Yerel PyTorch çıkarım ve CLI aracı (`karar.py`)
+- `src/megazeka_decision/`: Yerel PyTorch çıkarım ve CLI araçları (`karar.py` Flash v1, `karar_pro.py` Pro v1 + `/v1/systemone` istemcisi)
 - `eval/`: 100 soruluk kör Türkçe test (`kor_test.jsonl`) ve 36 soruluk simetri testi (`simetri_test.jsonl`)
 - `data/ozgun/`: 153 özgün Türkçe karar eğitim örneği (`ozgun_train.jsonl`)
 - `docs/`: Derin veri denetim raporu (`VERI_DENETIMI.md`) ve Flash v1 eğitim/değerlendirme raporu (`SONUC_RAPORU_FLASH_V1.md`)

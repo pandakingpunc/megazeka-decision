@@ -5,11 +5,12 @@ ve Colab Web UI + Google Drive yedek L4 defteri (`megazeka_decision_pro_l4.ipynb
 from __future__ import annotations
 
 import json
+import os
 import tarfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DRIVE_ROOT = Path(r"G:\Drive'ım")
+DRIVE_ROOT = Path(os.environ.get("MEGAZEKA_DRIVE_ROOT", "."))
 DRIVE_WORK = DRIVE_ROOT / "megazeka-decision-pro"
 DRIVE_NOTEBOOKS = DRIVE_ROOT / "Colab Notebooks"
 

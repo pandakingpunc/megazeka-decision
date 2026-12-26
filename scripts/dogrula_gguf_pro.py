@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 import time
@@ -329,7 +330,7 @@ def eval_gguf(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Megazeka-Decision Pro v1 canlı yerel GGUF doğrulama")
-    ap.add_argument("--server", default=r"C:\ai\inkling\llama\llama-server.exe")
+    ap.add_argument("--server", default=os.environ.get("LLAMA_SERVER", "llama-server"), help="llama-server çalıştırılabilir yolu")
     ap.add_argument("--gguf-dir", default=str(ROOT / "artifacts/gguf_pro"))
     ap.add_argument("--out", default=str(ROOT / "reports/gguf_verify_pro.json"))
     ap.add_argument("--port", type=int, default=18492)
